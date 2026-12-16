@@ -1,0 +1,15 @@
+# programs built by reproduce.sh
+/avalanche
+/verify
+/threshold
+/results-new/
+/cmancala-work/
+__pycache__/
+*.pyc
+
+# LaTeX build files in paper/ (the PDF to read is paper/Solving-Avalanche-Mancala.pdf)
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out
+paper/avalanche.pdf
