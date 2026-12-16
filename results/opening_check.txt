@@ -1,0 +1,112 @@
+grid_p4.txt P=4 K=1 opening (decision points, endings, largest bank): C (5, 8, 3), Python (5, 8, 3) MATCH
+grid_p4.txt P=4 K=1 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+grid_p4.txt P=4 K=2 opening (decision points, endings, largest bank): C (2, 6, 2), Python (2, 6, 2) MATCH
+grid_p4.txt P=4 K=2 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+grid_p4.txt P=4 K=3 opening (decision points, endings, largest bank): C (51, 96, 17), Python (51, 96, 17) MATCH
+grid_p4.txt P=4 K=3 game-ending openings (count, best margin): C (1, 8), Python (1, 8) MATCH
+grid_p4.txt P=4 K=4 opening (decision points, endings, largest bank): C (93, 153, 27), Python (93, 153, 27) MATCH
+grid_p4.txt P=4 K=4 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+grid_p4.txt P=4 K=5 opening (decision points, endings, largest bank): C (128, 207, 36), Python (128, 207, 36) MATCH
+grid_p4.txt P=4 K=5 game-ending openings (count, best margin): C (4, 26), Python (4, 26) MATCH
+grid_p4.txt P=4 K=6 opening (decision points, endings, largest bank): C (704, 1121, 44), Python (704, 1121, 44) MATCH
+grid_p4.txt P=4 K=6 game-ending openings (count, best margin): C (6, 32), Python (6, 32) MATCH
+grid_p5.txt P=5 K=1 opening (decision points, endings, largest bank): C (8, 15, 3), Python (8, 15, 3) MATCH
+grid_p5.txt P=5 K=1 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+grid_p5.txt P=5 K=2 opening (decision points, endings, largest bank): C (31, 59, 10), Python (31, 59, 10) MATCH
+grid_p5.txt P=5 K=2 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+grid_p5.txt P=5 K=3 opening (decision points, endings, largest bank): C (6, 16, 6), Python (6, 16, 6) MATCH
+grid_p5.txt P=5 K=3 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+grid_p5.txt P=5 K=4 opening (decision points, endings, largest bank): C (423, 962, 31), Python (423, 962, 31) MATCH
+grid_p5.txt P=5 K=4 game-ending openings (count, best margin): C (3, 14), Python (3, 14) MATCH
+grid_p5.txt P=5 K=5 opening (decision points, endings, largest bank): C (634, 1356, 42), Python (634, 1356, 42) MATCH
+grid_p5.txt P=5 K=5 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+grid_p5.txt P=5 K=6 opening (decision points, endings, largest bank): C (46533, 96944, 58), Python (46533, 96944, 58) MATCH
+grid_p5.txt P=5 K=6 game-ending openings (count, best margin): C (352, 56), Python (352, 56) MATCH
+grid_p6_k1-4.txt P=6 K=1 opening (decision points, endings, largest bank): C (8, 23, 3), Python (8, 23, 3) MATCH
+grid_p6_k1-4.txt P=6 K=1 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+grid_p6_k1-4.txt P=6 K=2 opening (decision points, endings, largest bank): C (16, 49, 9), Python (16, 49, 9) MATCH
+grid_p6_k1-4.txt P=6 K=2 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+grid_p6_k1-4.txt P=6 K=3 opening (decision points, endings, largest bank): C (11, 36, 10), Python (11, 36, 10) MATCH
+grid_p6_k1-4.txt P=6 K=3 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+grid_p6_k1-4.txt P=6 K=4 opening (decision points, endings, largest bank): C (9583, 24347, 43), Python (9583, 24347, 43) MATCH
+grid_p6_k1-4.txt P=6 K=4 game-ending openings (count, best margin): C (41, 34), Python (41, 34) MATCH
+grid_p6_k5.txt P=6 K=5 opening (decision points, endings, largest bank): C (6100, 16261, 54), Python (6100, 16261, 54) MATCH
+grid_p6_k5.txt P=6 K=5 game-ending openings (count, best margin): C (3, 18), Python (3, 18) MATCH
+grid_p6_k6.txt P=6 K=6 opening (decision points, endings, largest bank): C (2158162, 5239137, 69), Python (2158162, 5239137, 69) MATCH
+grid_p6_k6.txt P=6 K=6 game-ending openings (count, best margin): C (6546, 66), Python (6546, 66) MATCH
+opening_p6_k4_relay_own.txt P=6 K=4 relay=own skip_origin=0 opening (decision points, endings, largest bank): C (2, 10, 2), Python (2, 10, 2) MATCH
+opening_p6_k4_relay_own.txt P=6 K=4 relay=own skip_origin=0 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+opening_p6_k5.txt P=6 K=5 opening (decision points, endings, largest bank): C (6100, 16261, 54), Python (6100, 16261, 54) MATCH
+opening_p6_k5.txt P=6 K=5 game-ending openings (count, best margin): C (3, 18), Python (3, 18) MATCH
+opening_p6_k6.txt P=6 K=6 opening (decision points, endings, largest bank): C (2158162, 5239137, 69), Python (2158162, 5239137, 69) MATCH
+opening_p6_k6.txt P=6 K=6 game-ending openings (count, best margin): C (6546, 66), Python (6546, 66) MATCH
+pie_p4.txt P=4 K=1 opening (decision points, endings, largest bank): C (5, 8, 3), Python (5, 8, 3) MATCH
+pie_p4.txt P=4 K=1 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+pie_p4.txt P=4 K=1 pie enumeration (mid-opening positions, endings): C (5, 8), Python (5, 8) MATCH
+pie_p4.txt P=4 K=1 value without a swap after the end (value, game-ending openings, best of them): C (0, 0, None), Python (0, 0, None) MATCH
+pie_p4.txt P=4 K=2 opening (decision points, endings, largest bank): C (2, 6, 2), Python (2, 6, 2) MATCH
+pie_p4.txt P=4 K=2 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+pie_p4.txt P=4 K=2 pie enumeration (mid-opening positions, endings): C (2, 6), Python (2, 6) MATCH
+pie_p4.txt P=4 K=2 value without a swap after the end (value, game-ending openings, best of them): C (0, 0, None), Python (0, 0, None) MATCH
+pie_p4.txt P=4 K=3 opening (decision points, endings, largest bank): C (51, 96, 17), Python (51, 96, 17) MATCH
+pie_p4.txt P=4 K=3 game-ending openings (count, best margin): C (1, 8), Python (1, 8) MATCH
+pie_p4.txt P=4 K=3 pie enumeration (mid-opening positions, endings): C (51, 96), Python (51, 96) MATCH
+pie_p4.txt P=4 K=3 value without a swap after the end (value, game-ending openings, best of them): C (8, 1, 8), Python (8, 1, 8) MATCH
+pie_p4.txt P=4 K=4 opening (decision points, endings, largest bank): C (93, 153, 27), Python (93, 153, 27) MATCH
+pie_p4.txt P=4 K=4 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+pie_p4.txt P=4 K=4 pie enumeration (mid-opening positions, endings): C (93, 153), Python (93, 153) MATCH
+pie_p4.txt P=4 K=4 value without a swap after the end (value, game-ending openings, best of them): C (0, 0, None), Python (0, 0, None) MATCH
+pie_p4.txt P=4 K=5 opening (decision points, endings, largest bank): C (128, 207, 36), Python (128, 207, 36) MATCH
+pie_p4.txt P=4 K=5 game-ending openings (count, best margin): C (4, 26), Python (4, 26) MATCH
+pie_p4.txt P=4 K=5 pie enumeration (mid-opening positions, endings): C (128, 207), Python (128, 207) MATCH
+pie_p4.txt P=4 K=5 value without a swap after the end (value, game-ending openings, best of them): C (26, 4, 26), Python (26, 4, 26) MATCH
+pie_p4.txt P=4 K=6 opening (decision points, endings, largest bank): C (704, 1121, 44), Python (704, 1121, 44) MATCH
+pie_p4.txt P=4 K=6 game-ending openings (count, best margin): C (6, 32), Python (6, 32) MATCH
+pie_p4.txt P=4 K=6 pie enumeration (mid-opening positions, endings): C (704, 1121), Python (704, 1121) MATCH
+pie_p4.txt P=4 K=6 value without a swap after the end (value, game-ending openings, best of them): C (32, 6, 32), Python (32, 6, 32) MATCH
+pie_p5.txt P=5 K=1 opening (decision points, endings, largest bank): C (8, 15, 3), Python (8, 15, 3) MATCH
+pie_p5.txt P=5 K=1 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+pie_p5.txt P=5 K=1 pie enumeration (mid-opening positions, endings): C (8, 15), Python (8, 15) MATCH
+pie_p5.txt P=5 K=1 value without a swap after the end (value, game-ending openings, best of them): C (0, 0, None), Python (0, 0, None) MATCH
+pie_p5.txt P=5 K=2 opening (decision points, endings, largest bank): C (31, 59, 10), Python (31, 59, 10) MATCH
+pie_p5.txt P=5 K=2 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+pie_p5.txt P=5 K=2 pie enumeration (mid-opening positions, endings): C (31, 59), Python (31, 59) MATCH
+pie_p5.txt P=5 K=2 value without a swap after the end (value, game-ending openings, best of them): C (0, 0, None), Python (0, 0, None) MATCH
+pie_p5.txt P=5 K=3 opening (decision points, endings, largest bank): C (6, 16, 6), Python (6, 16, 6) MATCH
+pie_p5.txt P=5 K=3 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+pie_p5.txt P=5 K=3 pie enumeration (mid-opening positions, endings): C (6, 16), Python (6, 16) MATCH
+pie_p5.txt P=5 K=3 value without a swap after the end (value, game-ending openings, best of them): C (0, 0, None), Python (0, 0, None) MATCH
+pie_p5.txt P=5 K=4 opening (decision points, endings, largest bank): C (423, 962, 31), Python (423, 962, 31) MATCH
+pie_p5.txt P=5 K=4 game-ending openings (count, best margin): C (3, 14), Python (3, 14) MATCH
+pie_p5.txt P=5 K=4 pie enumeration (mid-opening positions, endings): C (423, 962), Python (423, 962) MATCH
+pie_p5.txt P=5 K=4 value without a swap after the end (value, game-ending openings, best of them): C (14, 3, 14), Python (14, 3, 14) MATCH
+pie_p5.txt P=5 K=5 opening (decision points, endings, largest bank): C (634, 1356, 42), Python (634, 1356, 42) MATCH
+pie_p5.txt P=5 K=5 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+pie_p5.txt P=5 K=5 pie enumeration (mid-opening positions, endings): C (634, 1356), Python (634, 1356) MATCH
+pie_p5.txt P=5 K=5 value without a swap after the end (value, game-ending openings, best of them): C (0, 0, None), Python (0, 0, None) MATCH
+pie_p5.txt P=5 K=6 opening (decision points, endings, largest bank): C (46533, 96944, 58), Python (46533, 96944, 58) MATCH
+pie_p5.txt P=5 K=6 game-ending openings (count, best margin): C (352, 56), Python (352, 56) MATCH
+pie_p5.txt P=5 K=6 pie enumeration (mid-opening positions, endings): C (46533, 96944), Python (46533, 96944) MATCH
+pie_p5.txt P=5 K=6 value without a swap after the end (value, game-ending openings, best of them): C (56, 352, 56), Python (56, 352, 56) MATCH
+pie_p6.txt P=6 K=1 opening (decision points, endings, largest bank): C (8, 23, 3), Python (8, 23, 3) MATCH
+pie_p6.txt P=6 K=1 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+pie_p6.txt P=6 K=1 pie enumeration (mid-opening positions, endings): C (8, 23), Python (8, 23) MATCH
+pie_p6.txt P=6 K=1 value without a swap after the end (value, game-ending openings, best of them): C (0, 0, None), Python (0, 0, None) MATCH
+pie_p6.txt P=6 K=2 opening (decision points, endings, largest bank): C (16, 49, 9), Python (16, 49, 9) MATCH
+pie_p6.txt P=6 K=2 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+pie_p6.txt P=6 K=2 pie enumeration (mid-opening positions, endings): C (16, 49), Python (16, 49) MATCH
+pie_p6.txt P=6 K=2 value without a swap after the end (value, game-ending openings, best of them): C (0, 0, None), Python (0, 0, None) MATCH
+pie_p6.txt P=6 K=3 opening (decision points, endings, largest bank): C (11, 36, 10), Python (11, 36, 10) MATCH
+pie_p6.txt P=6 K=3 game-ending openings (count, best margin): C (0, None), Python (0, None) MATCH
+pie_p6.txt P=6 K=3 pie enumeration (mid-opening positions, endings): C (11, 36), Python (11, 36) MATCH
+pie_p6.txt P=6 K=3 value without a swap after the end (value, game-ending openings, best of them): C (0, 0, None), Python (0, 0, None) MATCH
+pie_p6.txt P=6 K=4 opening (decision points, endings, largest bank): C (9583, 24347, 43), Python (9583, 24347, 43) MATCH
+pie_p6.txt P=6 K=4 game-ending openings (count, best margin): C (41, 34), Python (41, 34) MATCH
+pie_p6.txt P=6 K=4 pie enumeration (mid-opening positions, endings): C (9583, 24347), Python (9583, 24347) MATCH
+pie_p6.txt P=6 K=4 value without a swap after the end (value, game-ending openings, best of them): C (34, 41, 34), Python (34, 41, 34) MATCH
+pie_p6_k5.txt P=6 K=5 pie enumeration (mid-opening positions, endings): C (6100, 16261), Python (6100, 16261) MATCH
+pie_p6_k5.txt P=6 K=5 value without a swap after the end (value, game-ending openings, best of them): C (18, 3, 18), Python (18, 3, 18) MATCH
+standard_game.txt P=6 K=4 opening (decision points, endings, largest bank): C (9583, 24347, 43), Python (9583, 24347, 43) MATCH
+standard_game.txt P=6 K=4 game-ending openings (count, best margin): C (41, 34), Python (41, 34) MATCH
+110 comparisons on 19 boards
+OPENING CHECK PASSED

@@ -1,0 +1,13 @@
+# started 2026-12-16T15:32:00Z: ./avalanche -p 6 -k 5 -t 22 --tt 25 --hash 22 --pie
+TABLES: P=6 relay=both end=turn skip_origin=0: 548354040 positions with up to 22 seeds built in 320.1 s; repeated positions found 0; looping relay chains 0; longest relay chain 49
+RESULT P=6 K=5 seeds=60 relay=both end=turn skip_origin=0: first-player margin +54 (search nodes 20312554, 22.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-50 2:-2* 3:+54* 4:-50 5:-50 6:-50
+PIE: 6100 distinct mid-opening positions, 16261 distinct ways the opening turn can end
+PIE RESULT: with pie rule, first player's margin = +0 (draw)
+PIE RESULT if no swap is offered once the opening turn has ended the game: first player's margin = +18 (first player wins); 3 of the endings finish the game, the best of them with final margin +18
+  game-ending opening that achieves it: 3 6 4 1 4 4 1 3 4 2 5 4 3 1 6 5 6 4 6 3 6 1 6 3 6 5 6  banks 39, final score 39-21
+  distribution of A's margin over all 16261 opening-turn outcomes (margin:count): -50:6 -48:2 -44:1 -42:3 -40:4 -38:2 -36:8 -34:5 -32:3 -30:9 -28:11 -26:13 -24:10 -22:11 -20:19 -18:30 -16:33 -14:41 -12:53 -10:76 -8:50 -6:70 -4:94 -2:86 +0:116 +2:130 +4:154 +6:187 +8:194 +10:235 +12:271 +14:306 +16:320 +18:348 +20:436 +22:521 +24:639 +26:727 +28:780 +30:864 +32:977 +34:1071 +36:1366 +38:1509 +40:1502 +42:1198 +44:929 +46:469 +48:227 +50:115 +52:8 +54:22
+  BEST TURN for mover (net +54 for rest of game): 3 6 4 1 4 2 4 6 6 1 6 6 5 4 6 1  banks 50
+  a balancing opening turn (pits, 1=farthest from store): 3 6 4 1 4 1 1 6 1 3  -> A banks 22, 38 seeds left on board
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+# finished 2026-12-16T15:42:54Z

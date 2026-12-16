@@ -1,0 +1,16 @@
+4 1   margins -2 2 2 0
+4 2   margins -2 0 2 0
+4 3   margins -6 -4 20 -14
+4 4   margins 26 -12 -16 -20
+4 5   margins -30 -28 36 24
+4 6   margins 6 44 -32 -36
+5 1   margins 2 0 2 2 2
+5 2   margins 2 -4 -4 8 -4
+5 3   margins 8 0 6 2 -6
+5 4   margins -32 -8 30 -8 -26
+5 5   margins 44 -38 -44 -44 -44
+5 6   margins 56 56 -44 10 -44
+6 1   margins 0 2 -2 2 2 2
+6 2   margins -8 0 0 2 8 6
+6 3   margins -16 -10 -12 -2 14 0
+6 4   margins 22 38 28 -26 22 42

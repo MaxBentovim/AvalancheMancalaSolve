@@ -1,0 +1,83 @@
+# started 2026-12-16T15:09:29Z: ./avalanche -p 5 -k 1,2,3,4,5,6 -t 28 --pie --opening
+TABLES: P=5 relay=both end=turn skip_origin=0: 472733756 positions with up to 28 seeds built in 328.4 s; repeated positions found 0; looping relay chains 0; longest relay chain 56
+RESULT P=5 K=1 seeds=10 relay=both end=turn skip_origin=0: first-player margin +2 (search nodes 0, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+2* 2:+0 3:+2* 4:+2 5:+2*
+OPENING: 8 decision points, 15 distinct turn endings; largest bank 3 (ceiling N - floor(P/2) = 8); fewest opponent seeds at turn end 4; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 4; best final margin among them: +2
+  largest-bank opening with that margin (3 moves): 5 1 3
+  endings that finish the game: 0
+PIE: 8 distinct mid-opening positions, 15 distinct ways the opening turn can end
+PIE RESULT: with pie rule, first player's margin = +0 (draw)
+PIE RESULT if no swap is offered once the opening turn has ended the game: first player's margin = +0 (draw); 0 of the endings finish the game
+  distribution of A's margin over all 15 opening-turn outcomes (margin:count): -4:1 -2:3 +0:7 +2:4
+  BEST TURN for mover (net +2 for rest of game): 1 5  banks 2
+  a balancing opening turn (pits, 1=farthest from store): 1 3  -> A banks 2, 8 seeds left on board
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=5 K=2 seeds=20 relay=both end=turn skip_origin=0: first-player margin +8 (search nodes 0, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+2* 2:-4 3:-4 4:+8* 5:-4
+OPENING: 31 decision points, 59 distinct turn endings; largest bank 10 (ceiling N - floor(P/2) = 18); fewest opponent seeds at turn end 9; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 1; best final margin among them: +6
+  largest-bank opening with that margin (9 moves): 4 3 2 5 3 5 1 5 3
+  endings that finish the game: 0
+PIE: 31 distinct mid-opening positions, 59 distinct ways the opening turn can end
+PIE RESULT: with pie rule, first player's margin = +0 (draw)
+PIE RESULT if no swap is offered once the opening turn has ended the game: first player's margin = +0 (draw); 0 of the endings finish the game
+  distribution of A's margin over all 59 opening-turn outcomes (margin:count): -6:1 -4:4 -2:10 +0:11 +2:7 +4:9 +6:14 +8:3
+  BEST TURN for mover (net +8 for rest of game): 4 3 2 3 1 5  banks 8
+  a balancing opening turn (pits, 1=farthest from store): 1 2  -> A banks 2, 18 seeds left on board
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=5 K=3 seeds=30 relay=both end=turn skip_origin=0: first-player margin +8 (search nodes 14, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+8 2:+0 3:+6* 4:+2 5:-6
+OPENING: 6 decision points, 16 distinct turn endings; largest bank 6 (ceiling N - floor(P/2) = 28); fewest opponent seeds at turn end 12; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 1; best final margin among them: +4
+  largest-bank opening with that margin (4 moves): 3 1 4 5
+  endings that finish the game: 0
+PIE: 6 distinct mid-opening positions, 16 distinct ways the opening turn can end
+PIE RESULT: with pie rule, first player's margin = +0 (draw)
+PIE RESULT if no swap is offered once the opening turn has ended the game: first player's margin = +0 (draw); 0 of the endings finish the game
+  distribution of A's margin over all 16 opening-turn outcomes (margin:count): -14:2 -12:1 -10:2 -8:2 -6:1 -2:2 +0:1 +2:1 +4:2 +6:1 +8:1
+  BEST TURN for mover (net +8 for rest of game): 1  banks 1
+  a balancing opening turn (pits, 1=farthest from store): 2  -> A banks 1, 29 seeds left on board
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=5 K=4 seeds=40 relay=both end=turn skip_origin=0: first-player margin +30 (search nodes 356, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-32 2:-8* 3:+30* 4:-8 5:-26
+OPENING: 423 decision points, 962 distinct turn endings; largest bank 31 (ceiling N - floor(P/2) = 38); fewest opponent seeds at turn end 5; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 2; best final margin among them: +30
+  largest-bank opening with that margin (17 moves): 3 4 2 4 3 1 4 1 5 1 3 4 5 1 5 5 1
+  endings that finish the game: 3; the best of them has final margin +14 (score 27-13)
+PIE: 423 distinct mid-opening positions, 962 distinct ways the opening turn can end
+PIE RESULT: with pie rule, first player's margin = +0 (draw)
+PIE RESULT if no swap is offered once the opening turn has ended the game: first player's margin = +14 (first player wins); 3 of the endings finish the game, the best of them with final margin +14
+  game-ending opening that achieves it: 3 4 2 4 3 1 4 1 5 1 5 3 5 4 5  banks 27, final score 27-13
+  distribution of A's margin over all 962 opening-turn outcomes (margin:count): -32:1 -30:1 -28:1 -26:1 -24:1 -18:3 -16:2 -14:5 -12:9 -10:7 -8:9 -6:10 -4:11 -2:20 +0:20 +2:20 +4:41 +6:25 +8:42 +10:47 +12:55 +14:42 +16:68 +18:89 +20:77 +22:112 +24:101 +26:81 +28:47 +30:14
+  BEST TURN for mover (net +30 for rest of game): 3 3 1 1 2 3 1 3 1 5 5 4 5 3 4  banks 25
+  a balancing opening turn (pits, 1=farthest from store): 3 3 1 1 2 4 3 3  -> A banks 15, 25 seeds left on board
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=5 K=5 seeds=50 relay=both end=turn skip_origin=0: first-player margin +44 (search nodes 8890, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+44* 2:-38 3:-44 4:-44 5:-44
+OPENING: 634 decision points, 1356 distinct turn endings; largest bank 42 (ceiling N - floor(P/2) = 48); fewest opponent seeds at turn end 2; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 5; best final margin among them: +42
+  largest-bank opening with that margin (21 moves): 1 5 3 1 5 2 4 1 5 1 2 2 5 3 5 5 4 3 5 3 5
+  endings that finish the game: 0
+PIE: 634 distinct mid-opening positions, 1356 distinct ways the opening turn can end
+PIE RESULT: with pie rule, first player's margin = +0 (draw)
+PIE RESULT if no swap is offered once the opening turn has ended the game: first player's margin = +0 (draw); 0 of the endings finish the game
+  distribution of A's margin over all 1356 opening-turn outcomes (margin:count): -44:3 -38:1 -36:1 -34:1 -32:3 -30:1 -28:2 -26:3 -24:7 -22:5 -20:9 -18:10 -16:11 -14:17 -12:19 -10:16 -8:19 -6:14 -4:23 -2:24 +0:17 +2:27 +4:24 +6:25 +8:28 +10:37 +12:31 +14:40 +16:40 +18:43 +20:37 +22:39 +24:58 +26:66 +28:79 +30:110 +32:93 +34:117 +36:144 +38:65 +40:34 +42:11 +44:2
+  BEST TURN for mover (net +44 for rest of game): 1 5 3 1 5 2 4 1 4 3 5 5 5 5 2  banks 30
+  a balancing opening turn (pits, 1=farthest from store): 1 5 3 1 5 2 4 1 1 2 1 1  -> A banks 22, 28 seeds left on board
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=5 K=6 seeds=60 relay=both end=turn skip_origin=0: first-player margin +56 (search nodes 84580, 0.3 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+56* 2:+56* 3:-44 4:+10* 5:-44
+OPENING: 46533 decision points, 96944 distinct turn endings; largest bank 58 (ceiling N - floor(P/2) = 58); fewest opponent seeds at turn end 2; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 1; best final margin among them: +56
+  largest-bank opening with that margin (31 moves): 2 2 1 4 5 2 5 3 3 1 4 4 2 5 5 2 5 1 2 4 2 5 4 3 5 1 5 2 5 4 5
+  endings that finish the game: 352; the best of them has final margin +56 (score 58-2)
+PIE: 46533 distinct mid-opening positions, 96944 distinct ways the opening turn can end
+PIE RESULT: with pie rule, first player's margin = +0 (draw)
+PIE RESULT if no swap is offered once the opening turn has ended the game: first player's margin = +56 (first player wins); 352 of the endings finish the game, the best of them with final margin +56
+  game-ending opening that achieves it: 2 2 1 4 5 2 5 3 3 1 4 4 2 5 5 2 5 1 2 4 2 5 4 3 5 1 5 2 5 4 5  banks 58, final score 58-2
+  distribution of A's margin over all 96944 opening-turn outcomes (margin:count): -46:2 -44:8 -42:3 -40:3 -38:5 -36:12 -34:14 -32:7 -30:16 -28:21 -26:27 -24:27 -22:40 -20:41 -18:56 -16:58 -14:90 -12:114 -10:149 -8:179 -6:232 -4:260 -2:329 +0:421 +2:488 +4:566 +6:604 +8:749 +10:809 +12:885 +14:1086 +16:1177 +18:1360 +20:1606 +22:1852 +24:2260 +26:2666 +28:3182 +30:3819 +32:4424 +34:5459 +36:6675 +38:7731 +40:8833 +42:9447 +44:9569 +46:8532 +48:5509 +50:3249 +52:1441 +54:609 +56:243
+  BEST TURN for mover (net +56 for rest of game): 1 2 2 3 4 5 2 5 3 3 5 5 1 3 5 3 4 3 3 4 3 2  banks 48
+  a balancing opening turn (pits, 1=farthest from store): 1 2 2 3 2 5 3 5 2 1  -> A banks 22, 38 seeds left on board
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+# finished 2026-12-16T15:15:01Z

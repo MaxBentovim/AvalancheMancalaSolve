@@ -1,0 +1,11 @@
+6x4 principal variation: 23 moves, banked 39; solved in Python: final margin +42 -- OK
+6x4 largest bank, optimal: 26 moves, banked 43; solved in Python: final margin +42 -- OK
+6x4 largest bank, other ending: 26 moves, banked 43; solved in Python: final margin +40 -- OK
+6x4 pie-rule balancing opening: 8 moves, banked 17; replay only (31 seeds left; avalanche.c and CMancala give its value) -- OK
+6x4 certificate for 45-3 (Sect. 5.1): 25 moves, banked 42; first player 42 banked + 3 covered pairs: can secure 45; solved in Python: final margin +42 -- OK
+6x4 best game-ending opening (Sect. 5.2): 28 moves, banked 41; game over: final margin +34 -- OK
+5x6 largest bank, ends the game: 31 moves, banked 58; game over: final margin +56 -- OK
+6x5 largest bank: 35 moves, banked 54; solved in Python: final margin +50 -- OK
+6x6 largest bank, ends the game: 35 moves, banked 69; game over: final margin +66 -- OK
+6x6 pie-rule certificate (Sect. 5.3): 15 moves, banked 33; first player 33 banked + 3 covered pairs: can secure 36; second player's 20-move reply banks 33 + 3 covered pairs: can secure 36; the guarantees add up to all 72 seeds, so each seat is worth exactly 36; after the reply, solved in Python: first player's final margin +0 -- OK
+ALL OPENINGS VERIFIED

@@ -1,0 +1,11 @@
+P=1 positions with 1..20 seeds: 210 picks, 458 laps; opponent pairs uncovered (O): 0; strategy picks 210, seeds banked plus covered pairs fell (S): 0
+P=2 positions with 1..24 seeds: 35,100 picks, 94,948 laps; opponent pairs uncovered (O): 0; strategy picks 20,150, seeds banked plus covered pairs fell (S): 0
+P=3 positions with 1..16 seeds: 162,792 picks, 365,197 laps; opponent pairs uncovered (O): 0; strategy picks 73,644, seeds banked plus covered pairs fell (S): 0
+P=4 positions with 1..12 seeds: 302,328 picks, 553,517 laps; opponent pairs uncovered (O): 0; strategy picks 124,150, seeds banked plus covered pairs fell (S): 0
+P=5 positions with 1..10 seeds: 461,890 picks, 734,227 laps; opponent pairs uncovered (O): 0; strategy picks 181,753, seeds banked plus covered pairs fell (S): 0
+P=6 positions with 1..9 seeds: 755,820 picks, 1,110,792 laps; opponent pairs uncovered (O): 0; strategy picks 288,925, seeds banked plus covered pairs fell (S): 0
+Part 1: 1,718,140 picks in all
+P=2 values of all 2,821 positions with 1..14 seeds and both sides occupied: guarantee violated in 0
+P=3 values of all 7,437 positions with 1..10 seeds and both sides occupied: guarantee violated in 0
+P=4 values of all 11,881 positions with 1..8 seeds and both sides occupied: guarantee violated in 0
+ALL PAIR CHECKS PASSED

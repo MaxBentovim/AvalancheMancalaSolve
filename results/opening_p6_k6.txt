@@ -1,0 +1,7 @@
+# ./avalanche -p 6 -k 6 -t 16 --no-solve --opening
+TABLES: P=6 relay=both end=turn skip_origin=0: 30421755 positions with up to 16 seeds built in 14.1 s; repeated positions found 0; looping relay chains 0; longest relay chain 34
+RESULT P=6 K=6 seeds=72 relay=both end=turn skip_origin=0: not solved (--no-solve)
+OPENING: 2158162 decision points, 5239137 distinct turn endings; largest bank 69 (ceiling N - floor(P/2) = 69); fewest opponent seeds at turn end 3; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 2; best final margin among them: +66
+  largest-bank opening with that margin (35 moves): 1 5 2 5 1 5 6 4 4 3 4 2 5 3 3 2 1 5 6 1 3 4 5 1 5 4 2 6 6 2 6 3 6 5 6
+  endings that finish the game: 6546; the best of them has final margin +66 (score 69-3)

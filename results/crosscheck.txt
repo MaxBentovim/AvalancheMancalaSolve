@@ -1,0 +1,18 @@
+P=1 K=1: value +0 under the default rules; checked
+P=1 K=2: value +2 under the default rules; checked
+P=1 K=3: value +0 under the default rules; checked
+P=2 K=1: value +0 under the default rules; checked
+P=2 K=2: value +6 under the default rules; checked
+P=2 K=3: value +2 under the default rules; checked
+P=2 K=4: value -4 under the default rules; checked
+P=3 K=1: value +2 under the default rules; checked
+P=3 K=2: value +4 under the default rules; checked
+P=3 K=3: value +6 under the default rules; checked
+P=4 K=1: value +2 under the default rules; checked
+P=4 K=2: value +2 under the default rules; checked
+P=4 K=3: value +20 under the default rules; checked
+P=5 K=1: value +2 under the default rules; checked
+P=5 K=2: value +8 under the default rules; checked
+P=6 K=1: value +2 under the default rules; checked
+576 comparisons, 0 failures
+CROSS-CHECK PASSED

@@ -1,0 +1,7 @@
+P=1 positions with 1..30 seeds: 465 picks, 1,094 laps; failures T=0 Z=0 E=31 (of 435) A=0 (of 465); first counterexamples (position, pit): {'E': ((2, 1), 1)}
+P=2 positions with 1..30 seeds: 81,840 picks, 239,541 laps; failures T=0 Z=0 E=0 (of 80,910) A=0 (of 80,910)
+P=3 positions with 1..22 seeds: 888,030 picks, 2,326,332 laps; failures T=0 Z=0 E=0 (of 881,958) A=0 (of 818,202)
+P=4 positions with 1..16 seeds: 1,961,256 picks, 4,160,859 laps; failures T=0 Z=0 E=0 (of 1,945,752) A=0 (of 1,434,120)
+P=5 positions with 1..13 seeds: 3,233,230 picks, 5,772,656 laps; failures T=0 Z=0 E=0 (of 3,202,290) A=0 (of 1,531,530)
+P=6 positions with 1..12 seeds: 8,112,468 picks, 13,273,990 laps; failures T=0 Z=0 E=0 (of 8,038,212) A=0 (of 2,232,984)
+ALL LEMMA CHECKS PASSED (E fails only for P = 1, as stated)

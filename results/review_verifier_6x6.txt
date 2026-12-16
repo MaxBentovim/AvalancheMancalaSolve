@@ -1,0 +1,7 @@
+opening 151323523161352    board 4 0 4 1 1 2 33 3 1 2 3 18 0 0
+A guarantees at least 36 (720372 nodes)
+B guarantees at least 36 (4167275 nodes)
+Pie draw verified.
+opening 15251564434253321561345154266263656    board 0 0 0 0 0 0 69 0 1 0 1 0 1 0
+A guarantees at least 69 (1 nodes)
+Ordinary 6x6 lower bound verified. See the proof for the upper bound.

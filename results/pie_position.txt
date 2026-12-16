@@ -1,0 +1,4 @@
+TABLES: P=6 relay=both end=turn skip_origin=0: 225792840 positions with up to 20 seeds built in 145.8 s; repeated positions found 0; looping relay chains 0; longest relay chain 45
+RESULT P=6 K=4 seeds=31 relay=both end=turn skip_origin=0: first-player margin +17 (search nodes 1203, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-13 2:-3* 3:-1* 4:+17* 5:-11 6:-3
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed

@@ -1,0 +1,17 @@
+original 6x1: CMancala [0, 2, -2, 2, 2, 2] ours [0, 2, -2, 2, 2, 2] MATCH
+original 6x2: CMancala [-8, 0, 0, 2, 8, 6] ours [-8, 0, 0, 2, 8, 6] MATCH
+original 6x3: CMancala [-16, -10, -12, -2, 14, 0] ours [-16, -10, -12, -2, 14, 0] MATCH
+original 6x4: CMancala [22, 38, 28, -26, 22, 42] ours [22, 38, 28, -26, 22, 42] MATCH
+original 6x5: CMancala [-50, -2, 54, -50, -50, -50] ours [-50, -2, 54, -50, -50, -50] MATCH
+original pie position, second player's pits 1-6: CMancala [-30, -20, -18, 0, -28, -20] ours [-30, -20, -18, 0, -28, -20] MATCH
+original end-rule test, player 1 to move, pits 5 and 6: CMancala +0 +4 expected +0 +4 MATCH
+original end-rule test, player 2 to move, pits 5 and 6: CMancala +0 +4 expected +0 +4 MATCH
+patched 6x1: CMancala [0, 2, -2, 2, 2, 2] ours [0, 2, -2, 2, 2, 2] MATCH
+patched 6x2: CMancala [-8, 0, 0, 2, 8, 6] ours [-8, 0, 0, 2, 8, 6] MATCH
+patched 6x3: CMancala [-16, -10, -12, -2, 14, 0] ours [-16, -10, -12, -2, 14, 0] MATCH
+patched 6x4: CMancala [22, 38, 28, -26, 22, 42] ours [22, 38, 28, -26, 22, 42] MATCH
+patched 6x5: CMancala [-50, -2, 54, -50, -50, -50] ours [-50, -2, 54, -50, -50, -50] MATCH
+patched pie position, second player's pits 1-6: CMancala [-30, -20, -18, 0, -28, -20] ours [-30, -20, -18, 0, -28, -20] MATCH
+patched end-rule test, player 1 to move, pits 5 and 6: CMancala +0 +2 expected +0 +2 MATCH
+patched end-rule test, player 2 to move, pits 5 and 6: CMancala +0 +2 expected +0 +2 MATCH
+CMANCALA CHECK PASSED

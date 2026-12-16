@@ -1,0 +1,5 @@
+model name	: Intel(R) Xeon(R) Processor @ 2.10GHz
+MemTotal:        8216096 kB
+cores: 2
+Linux 6.18.44-fc-v2641
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

@@ -1,0 +1,8 @@
+# started 2026-12-16T15:17:27Z: ./avalanche -p 6 -k 4 -t 20 --end immediate --pv
+TABLES: P=6 relay=both end=immediate skip_origin=0: 225792840 positions with up to 20 seeds built in 129.2 s; repeated positions found 0; looping relay chains 0; longest relay chain 45
+RESULT P=6 K=4 seeds=48 relay=both end=immediate skip_origin=0: first-player margin +42 (search nodes 2187176, 2.6 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+22 2:+38* 3:+28* 4:-26 5:+22* 6:+42*
+PV: A6 A3 A2 A5 A3 A6 A6 A2 A1 A2 A3 A6 A6 A2 A6 A1 A6 A5 A6 A6 A5 A6 A4 | B6 B4 | A5 | B5 | A6 A2 | B6 B2 | A4 | B3 | A5 | B4 | A6 A3 | B5 | A4 | B6
+END final stores: first=45 second=3
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+# finished 2026-12-16T15:19:45Z

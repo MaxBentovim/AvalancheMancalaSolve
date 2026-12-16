@@ -1,0 +1,33 @@
+P=1 K=1: value +0 under the default rules; checked
+P=1 K=2: value +2 under the default rules; checked
+P=1 K=3: value +0 under the default rules; checked
+P=2 K=1: value +0 under the default rules; checked
+MISMATCH P=2 K=2 relay=own end=mover skip_origin=False mode=stress: python (0, [0, 0], 0) C (0, [0, 1], 0) exit status 0
+MISMATCH P=2 K=2 relay=own end=mover skip_origin=True mode=stress: python (0, [0, 0], 0) C (0, [0, 1], 0) exit status 0
+P=2 K=2: value +6 under the default rules; checked
+MISMATCH P=2 K=3 relay=own end=turn skip_origin=True mode=stress: python (0, [0, 0], 0) C (0, [0, 2], 0) exit status 0
+MISMATCH P=2 K=3 relay=own end=immediate skip_origin=True mode=stress: python (0, [0, 0], 0) C (0, [0, 2], 0) exit status 0
+P=2 K=3: value +2 under the default rules; checked
+MISMATCH P=2 K=4 relay=both end=turn skip_origin=True mode=stress: python (4, [4, -2], -2) C (4, [4, 0], 0) exit status 0
+MISMATCH P=2 K=4 relay=both end=mover skip_origin=True mode=stress: python (4, [4, -2], -2) C (4, [4, 0], 0) exit status 0
+MISMATCH P=2 K=4 relay=both end=immediate skip_origin=True mode=stress: python (4, [4, -2], -2) C (4, [4, 0], 0) exit status 0
+MISMATCH P=2 K=4 relay=own end=turn skip_origin=False mode=stress: python (-2, [-4, -2], -2) C (-2, [-4, -4], -4) exit status 0
+MISMATCH P=2 K=4 relay=own end=immediate skip_origin=False mode=stress: python (-2, [-4, -2], -2) C (-2, [-4, -4], -4) exit status 0
+P=2 K=4: value -4 under the default rules; checked
+MISMATCH P=3 K=1 relay=both end=turn skip_origin=False mode=stress: python (2, [2, 2, 0], 0) C (2, [2, 1, 0], 0) exit status 0
+MISMATCH P=3 K=1 relay=both end=turn skip_origin=True mode=stress: python (2, [2, 2, 0], 0) C (2, [2, 1, 0], 0) exit status 0
+MISMATCH P=3 K=1 relay=both end=mover skip_origin=False mode=stress: python (2, [2, 2, 0], 0) C (2, [2, 1, 0], 0) exit status 0
+MISMATCH P=3 K=1 relay=both end=mover skip_origin=True mode=stress: python (2, [2, 2, 0], 0) C (2, [2, 1, 0], 0) exit status 0
+MISMATCH P=3 K=1 relay=both end=immediate skip_origin=False mode=stress: python (2, [2, 2, 0], 0) C (2, [2, 1, 0], 0) exit status 0
+MISMATCH P=3 K=1 relay=both end=immediate skip_origin=True mode=stress: python (2, [2, 2, 0], 0) C (2, [2, 1, 0], 0) exit status 0
+P=3 K=1: value +2 under the default rules; checked
+P=3 K=2: value +4 under the default rules; checked
+P=3 K=3: value +6 under the default rules; checked
+P=4 K=1: value +2 under the default rules; checked
+P=4 K=2: value +2 under the default rules; checked
+P=4 K=3: value +20 under the default rules; checked
+P=5 K=1: value +2 under the default rules; checked
+P=5 K=2: value +8 under the default rules; checked
+P=6 K=1: value +2 under the default rules; checked
+576 comparisons, 15 failures
+CROSS-CHECK FAILED

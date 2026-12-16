@@ -1,0 +1,21 @@
+# started 2026-12-16T14:57:40Z: ./avalanche -p 4 -k 1,2,3,4,5,6 -t 24
+TABLES: P=4 relay=both end=turn skip_origin=0: 10518300 positions with up to 24 seeds built in 2.8 s; repeated positions found 0; looping relay chains 0; longest relay chain 35
+RESULT P=4 K=1 seeds=8 relay=both end=turn skip_origin=0: first-player margin +2 (search nodes 0, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-2 2:+2* 3:+2 4:+0*
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=4 K=2 seeds=16 relay=both end=turn skip_origin=0: first-player margin +2 (search nodes 0, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-2 2:+0 3:+2* 4:+0
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=4 K=3 seeds=24 relay=both end=turn skip_origin=0: first-player margin +20 (search nodes 0, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-6 2:-4* 3:+20* 4:-14
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=4 K=4 seeds=32 relay=both end=turn skip_origin=0: first-player margin +26 (search nodes 46, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+26* 2:-12 3:-16 4:-20
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=4 K=5 seeds=40 relay=both end=turn skip_origin=0: first-player margin +36 (search nodes 236, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-30 2:-28 3:+36* 4:+24
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=4 K=6 seeds=48 relay=both end=turn skip_origin=0: first-player margin +44 (search nodes 1059, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+6* 2:+44* 3:-32 4:-36
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+# finished 2026-12-16T14:57:43Z

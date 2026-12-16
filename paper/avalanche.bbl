@@ -1,0 +1,94 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{Allis1994}
+Allis, L.V.: Searching for Solutions in Games and Artificial Intelligence.
+  Ph.D. thesis, University of Limburg, Maastricht, The Netherlands (1994)
+
+\bibitem{Carstensen2011}
+Carstensen, A.: Solving (6,6)-{K}alaha. \url{https://kalaha.krus.dk/} (2011),
+  results of a master's thesis, University of Southern Denmark. Accessed 16 Dec
+  2026
+
+\bibitem{DickeyMader2026}
+Dickey, E., Mader, E.: Sowing the seeds of intractability: {K}alah is
+  {PSPACE}-complete. arXiv preprint arXiv:2611.17252 (2026)
+
+\bibitem{Donkers2000}
+Donkers, J., de~Voogt, A., Uiterwijk, J.: Human versus machine problem-solving:
+  Winning openings in {D}akon. Board Games Studies  \textbf{3},  79--88 (2000)
+
+\bibitem{vandenHerik2002}
+van~den Herik, H.J., Uiterwijk, J.W.H.M., van Rijswijck, J.: Games solved: Now
+  and in the future. Artificial Intelligence  \textbf{134}(1--2),  277--311
+  (2002)
+
+\bibitem{Irving2000}
+Irving, G., Donkers, J., Uiterwijk, J.: Solving {K}alah. ICGA Journal
+  \textbf{23}(3),  139--147 (2000)
+
+\bibitem{Gerner2024}
+{k-gerner}: {Game-Pigeon-Solvers}.
+  \url{https://github.com/k-gerner/Game-Pigeon-Solvers} (2024), accessed 15 Dec
+  2026
+
+\bibitem{Chevali2020}
+{kchevali}: {MancalaSolver}. \url{https://github.com/kchevali/MancalaSolver}
+  (2020), accessed 15 Dec 2026
+
+\bibitem{CMancala}
+{LifesLight}: {CMancala}: a {M}ancala solver and analyzer.
+  \url{https://github.com/LifesLight/CMancala} (2026), commit 1c8dbda, 14 Jun
+  2026. Accessed 15 Dec 2026
+
+\bibitem{MancalaBoardGame2026}
+{Mancala Board Game}: Is mancala solved? {W}hat the 2000 proof means for your
+  game. \url{https://mancalaboardgame.com/is-mancala-solved/} (2026), accessed
+  16 Dec 2026
+
+\bibitem{Najarian2017}
+Najarian, A.: How to win {ALL} marbles in {M}ancala on your first move, with
+  {MATLAB}! Loren on the Art of MATLAB (MathWorks blog),
+  \url{https://blogs.mathworks.com/loren/2017/05/22/how-to-win-all-marbles-in-mancala-on-your-first-move-with-matlab/}
+  (2017), accessed 15 Dec 2026
+
+\bibitem{Neller2023}
+Neller, T.W., Neller, T.C.: {FairKalah}: Towards fair {M}ancala play. In:
+  Browne, C., Kishimoto, A., Schaeffer, J. (eds.) Computers and Games (CG
+  2022). Lecture Notes in Computer Science, vol. 13865, pp. 3--13. Springer,
+  Cham (2023). \doi{10.1007/978-3-031-34017-8_1}
+
+\bibitem{Pekar2020}
+Peka{\v{r}}, L., Matu{\v{s}}{\r{u}}, R., Andrla, J., Litschmannov{\'a}, M.:
+  Review of {K}alah game research and the proposition of a novel
+  heuristic--deterministic algorithm compared to tree-search solutions and
+  human decision-making. Informatics  \textbf{7}(3), ~34 (2020).
+  \doi{10.3390/informatics7030034}
+
+\bibitem{Plaat1996}
+Plaat, A., Schaeffer, J., Pijls, W., de~Bruin, A.: Best-first fixed-depth
+  minimax algorithms. Artificial Intelligence  \textbf{87}(1--2),  255--293
+  (1996)
+
+\bibitem{Romein2002}
+Romein, J.W., Bal, H.E.: Awari is solved. ICGA Journal  \textbf{25}(3),
+  162--165 (2002)
+
+\bibitem{SevenLeven2026}
+{seven-leven}: Mancala: {O}hvalhugondi, the {M}aldivian mancala, in the
+  browser. \url{https://github.com/seven-leven/mancala} (2026), accessed 15 Dec
+  2026
+
+\bibitem{WikipediaKalah}
+{Wikipedia contributors}: Kalah. Wikipedia,
+  \url{https://en.wikipedia.org/wiki/Kalah} (2026), accessed 15 Dec 2026
+
+\bibitem{Zermelo1913}
+Zermelo, E.: {\"U}ber eine {A}nwendung der {M}engenlehre auf die {T}heorie des
+  {S}chachspiels. In: Proceedings of the Fifth International Congress of
+  Mathematicians. vol.~2, pp. 501--504. Cambridge University Press, Cambridge
+  (1913)
+
+\end{thebibliography}

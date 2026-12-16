@@ -1,0 +1,2 @@
+6 5  3641424661665461  bank 50  A guarantees at least 57  (upper bound by Corollary 4)
+6 6  15251564434253321561345154266263656  bank 69  A guarantees at least 69  (upper bound by Corollary 4)

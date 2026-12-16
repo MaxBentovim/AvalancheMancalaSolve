@@ -1,0 +1,46 @@
+--- a/src/logic/board.c
++++ b/src/logic/board.c
+@@ -75,6 +75,16 @@
+ }
+ 
+ bool processBoardTerminal(Board *board) {
++#ifdef USER_END_RULE
++    // USER_END_RULE: the game ends when the player due to move has no stones; each player banks their own side
++    {
++        const bool moverEmpty = (board->color == 1) ? isBoardPlayerOneEmpty(board) : isBoardPlayerTwoEmpty(board);
++        if (!moverEmpty) return false;
++    for (int i = 0; i < 6; i++) { board->cells[SCORE_P1] += board->cells[i]; board->cells[i] = 0; }
++    for (int i = LBOUND_P2; i < 13; i++) { board->cells[SCORE_P2] += board->cells[i]; board->cells[i] = 0; }
++        return true;
++    }
++#endif
+     // Check for finish
+     if (isBoardPlayerOneEmpty(board)) {
+         // Add up opposing players stones to non empty players score
+@@ -138,6 +148,14 @@
+         // Check if last stone was placed on empty field
+     } while (board->cells[index] > 1);
+ 
++#ifdef USER_END_RULE
++    // USER_END_RULE: a turn that ends with either side empty ends the game; each player banks their own side
++    if (isBoardPlayerOneEmpty(board) || isBoardPlayerTwoEmpty(board)) {
++    for (int i = 0; i < 6; i++) { board->cells[SCORE_P1] += board->cells[i]; board->cells[i] = 0; }
++    for (int i = LBOUND_P2; i < 13; i++) { board->cells[SCORE_P2] += board->cells[i]; board->cells[i] = 0; }
++    }
++#endif
++
+     // Return no extra move
+     board->color = -board->color;
+ }
+@@ -221,7 +239,11 @@
+ }
+ 
+ bool isBoardTerminal(const Board *board) {
++#ifdef USER_END_RULE
++    return (board->color == 1) ? isBoardPlayerOneEmpty(board) : isBoardPlayerTwoEmpty(board);
++#else
+     return isBoardPlayerOneEmpty(board) || isBoardPlayerTwoEmpty(board);
++#endif
+ }
+ 
+ char *encodeBoard(const Board *board) {

@@ -1,0 +1,56 @@
+# started 2026-12-16T15:02:56Z: ./avalanche -p 6 -k 1,2,3,4 -t 20 --pie --opening
+TABLES: P=6 relay=both end=turn skip_origin=0: 225792840 positions with up to 20 seeds built in 118.8 s; repeated positions found 0; looping relay chains 0; longest relay chain 45
+RESULT P=6 K=1 seeds=12 relay=both end=turn skip_origin=0: first-player margin +2 (search nodes 0, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+0 2:+2* 3:-2 4:+2* 5:+2 6:+2*
+OPENING: 8 decision points, 23 distinct turn endings; largest bank 3 (ceiling N - floor(P/2) = 9); fewest opponent seeds at turn end 6; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 6; best final margin among them: +2
+  largest-bank opening with that margin (3 moves): 6 2 4
+  endings that finish the game: 0
+PIE: 8 distinct mid-opening positions, 23 distinct ways the opening turn can end
+PIE RESULT: with pie rule, first player's margin = +0 (draw)
+PIE RESULT if no swap is offered once the opening turn has ended the game: first player's margin = +0 (draw); 0 of the endings finish the game
+  distribution of A's margin over all 23 opening-turn outcomes (margin:count): -2:5 +0:14 +2:4
+  BEST TURN for mover (net +2 for rest of game): 2 6  banks 2
+  a balancing opening turn (pits, 1=farthest from store): 1  -> A banks 1, 11 seeds left on board
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=6 K=2 seeds=24 relay=both end=turn skip_origin=0: first-player margin +8 (search nodes 43, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-8 2:+0* 3:+0 4:+2 5:+8* 6:+6*
+OPENING: 16 decision points, 49 distinct turn endings; largest bank 9 (ceiling N - floor(P/2) = 21); fewest opponent seeds at turn end 9; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 4; best final margin among them: +6
+  largest-bank opening with that margin (7 moves): 5 2 6 6 5 1 1
+  endings that finish the game: 0
+PIE: 16 distinct mid-opening positions, 49 distinct ways the opening turn can end
+PIE RESULT: with pie rule, first player's margin = +0 (draw)
+PIE RESULT if no swap is offered once the opening turn has ended the game: first player's margin = +0 (draw); 0 of the endings finish the game
+  distribution of A's margin over all 49 opening-turn outcomes (margin:count): -10:1 -8:2 -6:6 -4:3 -2:3 +0:10 +2:7 +4:9 +6:7 +8:1
+  BEST TURN for mover (net +8 for rest of game): 5 2 6 1  banks 6
+  a balancing opening turn (pits, 1=farthest from store): 2 1 5  -> A banks 4, 20 seeds left on board
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=6 K=3 seeds=36 relay=both end=turn skip_origin=0: first-player margin +14 (search nodes 13395, 0.1 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-16 2:-10 3:-12 4:-2* 5:+14* 6:+0
+OPENING: 11 decision points, 36 distinct turn endings; largest bank 10 (ceiling N - floor(P/2) = 33); fewest opponent seeds at turn end 15; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 1; best final margin among them: +14
+  largest-bank opening with that margin (8 moves): 5 1 2 6 6 2 6 4
+  endings that finish the game: 0
+PIE: 11 distinct mid-opening positions, 36 distinct ways the opening turn can end
+PIE RESULT: with pie rule, first player's margin = +0 (draw)
+PIE RESULT if no swap is offered once the opening turn has ended the game: first player's margin = +0 (draw); 0 of the endings finish the game
+  distribution of A's margin over all 36 opening-turn outcomes (margin:count): -20:1 -18:1 -16:2 -14:1 -12:2 -10:1 -8:1 -6:1 -4:3 -2:1 +0:5 +2:5 +4:4 +6:3 +8:2 +12:2 +14:1
+  BEST TURN for mover (net +14 for rest of game): 5 1 2 6 6 2 6 4  banks 10
+  a balancing opening turn (pits, 1=farthest from store): 5 1 2 3 6  -> A banks 6, 30 seeds left on board
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=6 K=4 seeds=48 relay=both end=turn skip_origin=0: first-player margin +42 (search nodes 2186342, 2.4 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+22 2:+38* 3:+28* 4:-26 5:+22* 6:+42*
+OPENING: 9583 decision points, 24347 distinct turn endings; largest bank 43 (ceiling N - floor(P/2) = 45); fewest opponent seeds at turn end 3; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 2; best final margin among them: +42
+  largest-bank opening with that margin (26 moves): 6 3 2 5 1 1 5 5 6 1 3 4 6 2 6 6 5 2 6 2 6 4 6 5 6 1
+  endings that finish the game: 41; the best of them has final margin +34 (score 41-7)
+PIE: 9583 distinct mid-opening positions, 24347 distinct ways the opening turn can end
+PIE RESULT: with pie rule, first player's margin = +0 (draw)
+PIE RESULT if no swap is offered once the opening turn has ended the game: first player's margin = +34 (first player wins); 41 of the endings finish the game, the best of them with final margin +34
+  game-ending opening that achieves it: 6 3 2 5 1 6 1 6 5 6 5 2 5 1 3 4 5 4 6 6 5 6 1 6 3 6 5 6  banks 41, final score 41-7
+  distribution of A's margin over all 24347 opening-turn outcomes (margin:count): -38:1 -36:3 -34:2 -32:1 -30:7 -28:6 -26:4 -24:8 -22:6 -20:9 -18:15 -16:16 -14:28 -12:29 -10:46 -8:60 -6:47 -4:61 -2:60 +0:106 +2:105 +4:136 +6:178 +8:234 +10:321 +12:458 +14:571 +16:778 +18:1143 +20:1486 +22:1956 +24:2366 +26:2742 +28:2802 +30:2782 +32:2486 +34:1552 +36:862 +38:484 +40:218 +42:172
+  BEST TURN for mover (net +42 for rest of game): 6 3 2 5 1 1 5 5 2 3 1 6 4 6 4 6 6 1  banks 32
+  a balancing opening turn (pits, 1=farthest from store): 2 1 1 1 2 4 6 2  -> A banks 17, 31 seeds left on board
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+# finished 2026-12-16T15:05:20Z

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper as below."
+title: "Solving Avalanche Mancala: paper, solver, checks and data"
+abstract: >-
+  The paper "Solving Avalanche Mancala" with the solver, checks and raw outputs behind it.
+  Avalanche is a variant of Kalah, played in several mancala apps, with no captures and with
+  relay sowing. With perfect play the first player wins the standard game, six pits a side and
+  four seeds a pit, by 45 seeds to 3, and wins all 18 boards with 4 to 6 pits a side and 1 to 6
+  seeds a pit. Under the pie rule all 18 are draws if the swap is offered even after an opening
+  turn that ends the game; if it is not, eight are first-player wins, the standard game by 41-7.
+authors:
+  - name: "Claude Opus 5.5, as prompted by Max Bentovim"
+version: 1.4.0
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/MaxBentovim/AvalancheMancalaSolve"
+url: "https://github.com/MaxBentovim/AvalancheMancalaSolve"
+keywords:
+  - mancala
+  - Kalah
+  - Avalanche
+  - relay sowing
+  - solved games
+  - pie rule
+preferred-citation:
+  type: report
+  title: "Solving Avalanche Mancala"
+  authors:
+    - name: "Claude Opus 5.5, as prompted by Max Bentovim"
+  year: 2026
+  url: "https://github.com/MaxBentovim/AvalancheMancalaSolve"

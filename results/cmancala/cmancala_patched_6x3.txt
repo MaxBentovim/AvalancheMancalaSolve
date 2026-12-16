@@ -1,0 +1,48 @@
++-----------------------------------------+
+| >> Welcome to CMancala v12.2!            |
+| >> Type 'help' for a list of commands   |
+|                                         |
+| (c) Alexander Kurtz 2026                |
++-----------------------------------------+
+
+(C) << mode avalanche
+(C) >> Updated mode to avalanche
+(C) << stones 3
+(C) >> Updated stones to 3
+(C) << solver local
+(C) >> Solver already set to local
+(C) << depth 0
+(C) >> Updated depth limit to unlimited
+(C) << time 0
+(C) >> Updated time limit to unlimited
+(C) << cache 27
+(C) >> Updated cache size to 27
+(C) << book false
+(C) >> Opening book already disabled
+(C) << egdb 20 --avalanche
+(C) >> Checking EGDB Avalanche (1..20) [RAM]...
+(C) << player 1 human
+(C) >> Updated player 1
+(C) << player 2 human
+(C) >> Updated player 2
+(C) << progress false
+(C) >> Disabled progress bar
+(C) << start
+(P) >> IDX:  1   2   3   4   5   6   
+(P) >>     ┌───┬───┬───┬───┬───┬───┐
+(P) >> ┌───┤  3│  3│  3│  3│  3│  3├───┐
+(P) >> │  0├───┼───┼───┼───┼───┼───┤  0│
+(P) >> └───┤  3│  3│  3│  3│  3│  3├───┘  ┠─▶ Player 1
+(P) >>     └───┴───┴───┴───┴───┴───┘
+(P) << menu
+(G) << analyze
+(G) >> IDX:  1   2   3   4   5   6   
+(G) >>     ┌───┬───┬───┬───┬───┬───┐
+(G) >> ┌───┤  3│  3│  3│  3│  3│  3├───┐
+(G) >> │  0├───┼───┼───┼───┼───┼───┤  0│
+(G) >> └───┤-16│-10│-12│ -2│ 14│  0├───┘  ┠─▶ Player 1
+(G) >>     └───┴───┴───┴───┴───┴───┘
+(G) >> Solver: Local
+(G) >> Solved
+(G) >> Depth: 65534
+(G) << 

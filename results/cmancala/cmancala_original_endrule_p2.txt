@@ -1,0 +1,79 @@
++-----------------------------------------+
+| >> Welcome to CMancala v12.2!            |
+| >> Type 'help' for a list of commands   |
+|                                         |
+| (c) Alexander Kurtz 2026                |
++-----------------------------------------+
+
+(C) << mode avalanche
+(C) >> Updated mode to avalanche
+(C) << stones 1
+(C) >> Updated stones to 1
+(C) << solver local
+(C) >> Solver already set to local
+(C) << depth 0
+(C) >> Updated depth limit to unlimited
+(C) << time 0
+(C) >> Updated time limit to unlimited
+(C) << cache 20
+(C) >> Updated cache size to 20
+(C) << book false
+(C) >> Opening book already disabled
+(C) << player 1 human
+(C) >> Updated player 1
+(C) << player 2 human
+(C) >> Updated player 2
+(C) << progress false
+(C) >> Disabled progress bar
+(C) << start
+(P) >> IDX:  1   2   3   4   5   6   
+(P) >>     ┌───┬───┬───┬───┬───┬───┐
+(P) >> ┌───┤  1│  1│  1│  1│  1│  1├───┐
+(P) >> │  0├───┼───┼───┼───┼───┼───┤  0│
+(P) >> └───┤  1│  1│  1│  1│  1│  1├───┘  ┠─▶ Player 1
+(P) >>     └───┴───┴───┴───┴───┴───┘
+(P) << menu
+(G) << edit 1 1 0
+(G) >> Updated cell
+(G) << edit 1 2 0
+(G) >> Updated cell
+(G) << edit 1 3 0
+(G) >> Updated cell
+(G) << edit 1 4 0
+(G) >> Updated cell
+(G) << edit 1 5 0
+(G) >> Updated cell
+(G) << edit 1 6 0
+(G) >> Updated cell
+(G) << edit 2 3 0
+(G) >> Updated cell
+(G) << edit 2 4 0
+(G) >> Updated cell
+(G) << edit 2 5 0
+(G) >> Updated cell
+(G) << edit 2 6 0
+(G) >> Updated cell
+(G) << edit 2 2 3
+(G) >> Updated cell
+(G) << edit 2 1 1
+(G) >> Updated cell
+(G) << switch
+(G) >> Switched player
+(G) << render
+(G) >> IDX:  1   2   3   4   5   6   
+(G) >>     ┌───┬───┬───┬───┬───┬───┐
+(G) >> ┌───┤  1│  3│  0│  0│  0│  0├───┐  ┠─▶ Player 2
+(G) >> │  0├───┼───┼───┼───┼───┼───┤  0│
+(G) >> └───┤  0│  0│  0│  0│  0│  0├───┘
+(G) >>     └───┴───┴───┴───┴───┴───┘
+(G) << analyze
+(G) >> IDX:  1   2   3   4   5   6   
+(G) >>     ┌───┬───┬───┬───┬───┬───┐
+(G) >> ┌───┤  4│  0│ X │ X │ X │ X ├───┐  ┠─▶ Player 2
+(G) >> │  0├───┼───┼───┼───┼───┼───┤  0│
+(G) >> └───┤  0│  0│  0│  0│  0│  0├───┘
+(G) >>     └───┴───┴───┴───┴───┴───┘
+(G) >> Solver: Local
+(G) >> Solved
+(G) >> Depth: 65534
+(G) << 

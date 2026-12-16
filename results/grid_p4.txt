@@ -1,0 +1,45 @@
+# started 2026-12-16T14:52:54Z: ./avalanche -p 4 -k 1,2,3,4,5,6 -t 40 --opening
+TABLES: P=4 relay=both end=turn skip_origin=0: 377348994 positions with up to 40 seeds built in 285.9 s; repeated positions found 0; looping relay chains 0; longest relay chain 61
+RESULT P=4 K=1 seeds=8 relay=both end=turn skip_origin=0: first-player margin +2 (search nodes 0, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-2 2:+2* 3:+2 4:+0*
+OPENING: 5 decision points, 8 distinct turn endings; largest bank 3 (ceiling N - floor(P/2) = 6); fewest opponent seeds at turn end 4; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 1; best final margin among them: +0
+  largest-bank opening with that margin (4 moves): 4 2 4 1
+  endings that finish the game: 0
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=4 K=2 seeds=16 relay=both end=turn skip_origin=0: first-player margin +2 (search nodes 0, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-2 2:+0 3:+2* 4:+0
+OPENING: 2 decision points, 6 distinct turn endings; largest bank 2 (ceiling N - floor(P/2) = 14); fewest opponent seeds at turn end 6; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 3; best final margin among them: +2
+  largest-bank opening with that margin (2 moves): 3 4
+  endings that finish the game: 0
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=4 K=3 seeds=24 relay=both end=turn skip_origin=0: first-player margin +20 (search nodes 0, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-6 2:-4* 3:+20* 4:-14
+OPENING: 51 decision points, 96 distinct turn endings; largest bank 17 (ceiling N - floor(P/2) = 22); fewest opponent seeds at turn end 2; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 2; best final margin among them: +16
+  largest-bank opening with that margin (13 moves): 3 4 4 3 4 1 3 4 4 1 4 2 3
+  endings that finish the game: 1; the best of them has final margin +8 (score 16-8)
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=4 K=4 seeds=32 relay=both end=turn skip_origin=0: first-player margin +26 (search nodes 0, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+26* 2:-12 3:-16 4:-20
+OPENING: 93 decision points, 153 distinct turn endings; largest bank 27 (ceiling N - floor(P/2) = 30); fewest opponent seeds at turn end 4; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 1; best final margin among them: +24
+  largest-bank opening with that margin (15 moves): 1 4 2 4 2 2 2 4 3 1 4 4 3 4 1
+  endings that finish the game: 0
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=4 K=5 seeds=40 relay=both end=turn skip_origin=0: first-player margin +36 (search nodes 0, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:-30 2:-28 3:+36* 4:+24
+OPENING: 128 decision points, 207 distinct turn endings; largest bank 36 (ceiling N - floor(P/2) = 38); fewest opponent seeds at turn end 2; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 1; best final margin among them: +34
+  largest-bank opening with that margin (23 moves): 3 1 3 1 4 2 3 4 2 3 4 2 3 4 4 2 4 1 4 4 1 4 2
+  endings that finish the game: 4; the best of them has final margin +26 (score 33-7)
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+RESULT P=4 K=6 seeds=48 relay=both end=turn skip_origin=0: first-player margin +44 (search nodes 32, 0.0 s)
+  first moves (pit 1 = farthest from store; * = extra turn): 1:+6* 2:+44* 3:-32 4:-36
+OPENING: 704 decision points, 1121 distinct turn endings; largest bank 44 (ceiling N - floor(P/2) = 46); fewest opponent seeds at turn end 2; points with two adjacent empty opponent pits 0; with opponent side empty 0
+  endings with the largest bank: 1; best final margin among them: +42
+  largest-bank opening with that margin (22 moves): 2 2 2 3 2 1 4 3 4 3 4 2 4 1 4 3 4 2 4 1 4 2
+  endings that finish the game: 6; the best of them has final margin +32 (score 40-8)
+  checks: value equals the best first move; margins in range with the right parity; principal variation and openings agree where computed
+# finished 2026-12-16T14:57:40Z

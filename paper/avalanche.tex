@@ -1,0 +1,301 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\raggedbottom
+\newcommand{\av}[2]{Avalanche$(#1,#2)$}
+
+\begin{document}
+
+\title{Solving Avalanche Mancala}
+\titlerunning{Solving Avalanche Mancala}
+\author{Claude Opus 5.5, as prompted by Max Bentovim}
+\authorrunning{Claude Opus 5.5, as prompted by M. Bentovim}
+\institute{}
+
+\maketitle
+
+\begin{abstract}
+Avalanche is a variant of Kalah, played in several mancala apps, with no captures and with relay sowing: when the last seed of a sowing lands in an occupied pit, the player lifts that pit's seeds and sows on. We fix a precise ruleset and weakly solve the standard game, with six pits a side and four seeds a pit: with perfect play the first player wins by 45 seeds to 3. On a board with $m$ pits a side and $n$ seeds a pit, a simple strategy secures either player at least $\lfloor m/2\rfloor$ seeds; with a 25-move opening, it proves the 45--3 result without search. We also prove that no position can recur, that two common end-of-game rules give the same values for $m\ge2$, and that an opening turn banks at most $2mn-\lfloor m/2\rfloor$ of the $2mn$ seeds. The first player wins all 18 boards with 4 to 6 pits a side and 1 to 6 seeds a pit. Under the pie rule all 18 are draws if the swap is offered even after an opening turn that ends the game; if it is not, eight are first-player wins, the standard game by 41--7. Separate programs, sharing no code with our solver, confirm every game value and every pie-rule draw.
+\keywords{Mancala \and Kalah \and Avalanche \and Relay sowing \and Solved games \and Endgame databases \and Pie rule}
+\end{abstract}
+
+\section{Introduction}
+
+Mancala games are board games in which seeds are moved by sowing: a player lifts all the seeds from one pit and drops them one at a time into the pits that follow. Several have been solved by computer. Irving, Donkers and Uiterwijk solved Kalah, the version best known in Europe and North America, for boards of up to six pits a side and six seeds a pit, except the board with six of each~\cite{Irving2000}, which Carstensen solved in 2011~\cite{Carstensen2011}; Peka\v{r} et al.\ survey later work on Kalah~\cite{Pekar2020}. Romein and Bal solved Awari~\cite{Romein2002}.
+
+This paper solves Avalanche, a variant of Kalah offered as a mode of the mancala game in several mobile and web apps, among them GamePigeon and Foony, and listed in Wikipedia's article on Kalah as the ``Seed On'' variant~\cite{WikipediaKalah}. Avalanche keeps Kalah's board, stores and extra turns, has no captures, and adds relay sowing: when the last seed of a sowing lands in an occupied pit, the player lifts that pit's seeds and keeps sowing. Together, relays and extra turns allow turns of dozens of sowings. In Dakon, which combines both with captures, Donkers, de Voogt and Uiterwijk found many openings that win before the opponent moves~\cite{Donkers2000}. For Avalanche, Najarian found with a pruned search an opening turn that banks 42 of the 48 seeds~\cite{Najarian2017}, and a website for the game reports, from its own engine, that the best first turn banks 43 and that 20,595 of the 26,286 first-turn move sequences bank at least 25~\cite{MancalaBoardGame2026}. Banked seeds never return to play, so an opening turn that banks more than half the seeds makes the win certain, and these searches already showed, under rules that appear to match ours, that the first player wins the standard game. They did not give the margin under perfect play or the best opening, and the apps that offer the game do not publish their rules in full.
+
+We fix a precise ruleset (Sect.~\ref{sec:rules}) and solve Avalanche on the standard board and on boards of other sizes. Our contributions are:
+\begin{itemize}
+\item four properties of the rules, with proofs (Sect.~\ref{sec:properties}): no position can recur; with at least two pits a side, a turn never empties the opponent's side, so two common end-of-game rules give the same values; a bound on the seeds an opening turn can bank; and a strategy that secures either player at least $\lfloor m/2\rfloor$ seeds, which caps the margin the first player can force;
+\item a weak solution, in the sense of Allis~\cite{Allis1994}, of the standard game: the first player wins by 45 seeds to 3, and under the pie rule it is a draw. We give a proof of the 45--3 result that needs no search, only a 25-move opening to replay, and report the value of every first move, a principal variation and statistics on all 24,347 distinct ways the opening turn can end (Sect.~\ref{sec:results});
+\item values for all boards with 4 to 6 pits a side and 1 to 6 seeds a pit, all of them draws under the pie rule, though eight become first-player wins, the standard game by 41--7, if a game that the opening turn ends cannot be swapped, and the effect of each of our rule choices on the standard game;
+\item verification against an independent implementation of the rules, an independent count of every opening turn, a third-party solver and two separate threshold verifiers (Sect.~\ref{sec:verification}), and a package of code and raw outputs that reproduces our game values, opening statistics, tables and figure.
+\end{itemize}
+
+\section{Rules}\label{sec:rules}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm,
+  pit/.style={circle,draw,minimum size=7.5mm,inner sep=0pt,font=\small},
+  store/.style={draw,rounded corners=3.5mm,minimum width=8mm,minimum height=19.5mm}]
+  \foreach \i in {1,...,6} {
+    \node[pit] (a\i) at (\i,0) {4};
+    \node[font=\scriptsize] at (\i,-0.62) {$A_{\i}$};
+  }
+  \foreach \j in {1,...,6} {
+    \pgfmathtruncatemacro{\x}{7-\j}
+    \node[pit] (b\j) at (\x,1.2) {4};
+    \node[font=\scriptsize] at (\x,1.82) {$B_{\j}$};
+  }
+  \node[store] (sa) at (7.15,0.6) {};
+  \node[store] (sb) at (-0.15,0.6) {};
+  \node[font=\scriptsize,align=center] at (7.15,-0.62) {A's store};
+  \node[font=\scriptsize,align=center] at (-0.15,1.82) {B's store};
+  \draw[-{Stealth[length=2mm]},gray] (1.0,-1.0) -- (6.4,-1.0);
+  \draw[-{Stealth[length=2mm]},gray] (7.75,0.0) -- (7.75,1.2);
+  \draw[-{Stealth[length=2mm]},gray] (6.0,2.2) -- (0.6,2.2);
+  \draw[-{Stealth[length=2mm]},gray] (-0.75,1.2) -- (-0.75,0.0);
+\end{tikzpicture}
+\caption{The starting position of \av{6}{4}. Player~A owns the bottom row and the store on the right; player~B owns the top row and the store on the left. Seeds are sown counterclockwise (arrows); each player sows into their own store and skips the opponent's. Each player numbers their pits from~1, the pit farthest from their own store.}\label{fig:board}
+\end{figure}
+
+\av{m}{n} is played by two players on a board with two rows of $m$ pits and a store at each end. Each pit starts with $n$ seeds, so the game has $2mn$ seeds (Fig.~\ref{fig:board}). Each player owns the row nearer to them and the store to their right, and numbers their pits 1 to $m$, starting from the pit farthest from their store. Seeds in a store are \emph{banked}: they stay there for the rest of the game. The standard game is \av{6}{4}, with 48 seeds.
+
+A player's turn consists of one or more \emph{moves}. A move starts by lifting all the seeds from one of the player's non-empty pits and sowing them counterclockwise, one per pit, into the following pits and the player's own store; the opponent's store is skipped. A sowing of $2m+1$ or more seeds goes all the way round and drops a seed into the pit it started from. When the last seed has been sown:
+\begin{enumerate}
+\item if it landed in the player's own store, the move ends and the player moves again (an \emph{extra turn});
+\item if it landed in a pit that was already occupied, on either side of the board, the player lifts all the seeds now in that pit and sows them in the same way (a \emph{relay});
+\item if it landed in an empty pit, the move and the player's turn end.
+\end{enumerate}
+We call the sowing of the seeds lifted from one pit a \emph{lap}; a move is a chain of laps joined by relays. There are no captures.
+
+The game ends when a turn ends with either side of the board empty, or when the player due to move has no seeds on their side, as happens when a move ends in their store with their side empty. Each player then banks the seeds remaining on their own side. The player with more seeds in their store wins; equal stores are a draw. We call this the \emph{turn-end rule}. Section~\ref{sec:properties} compares it with two alternatives: the \emph{mover rule}, which ends the game only when the player due to move has an empty side, and the \emph{immediate rule}, which ends it as soon as either side is empty between moves. The immediate rule is the usual convention in Kalah, and the one the solver CMancala uses for Avalanche (Sect.~\ref{sec:verification}).
+
+Under the optional \emph{pie rule}, when the first player's opening turn is over the second player may swap seats, taking over the first player's store and side. Whoever then sits on the second player's side makes the next turn. The swap is offered even when the opening turn has ended the game; the two players then exchange final scores.
+
+These rules are our own: they settle each point that the apps leave open, and Sect.~\ref{sec:variants} measures how much each choice matters.
+
+\paragraph{Values.} We report results as the first player's \emph{margin}: their final store minus the second player's, with perfect play by both. A positive margin is a win for the first player. As in Kalah~\cite{Irving2000}, banked seeds never return to play, so once seats are fixed the moves that maximize the final margin do not depend on the stores; the choice of seat under the pie rule can. We therefore define the value $V(b)$ of a board $b$, the contents of the pits seen from the player to move, as the net number of seeds that player will gain from $b$ with perfect play. All margins are even, since the two final stores add up to $2mn$.
+
+\section{Properties of the Rules}\label{sec:properties}
+
+Throughout this section the board is seen from the player to move, whom we call A. A's sowing cycle visits A's pits $A_1,\dots,A_m$, A's store $S$, and the opponent B's pits $B_1,\dots,B_m$, in that order, and skips B's store. The results of this section concern play with fixed seats; under the pie rule they apply to the seats as they stand once the second player has chosen.
+
+\begin{lemma}[Termination and no repetition]\label{lem:acyclic}
+Every move ends after finitely many laps. No position, meaning the contents of all pits and stores together with the player to move, occurs twice in a game, so every game ends.
+\end{lemma}
+
+\begin{proof}
+For a pit $p$, let $d(p)$ be the number of steps from $p$ to $S$ along A's cycle, so that $d(A_i)=m+1-i$ and $d(B_j)=2m+1-j$. Let $D$ be the sum of $d$ over all seeds in pits, counting seeds that are being sown at the pit they were lifted from. A lap of $s$ seeds lifted from $p$ that does not reach $S$ drops them at distances $d(p)-1,\dots,d(p)-s$, which lowers $D$ by $s(s+1)/2$. A lap that reaches $S$ banks a seed and so lowers the number of seeds in pits, which no lap raises. Every lap therefore lowers the pair (seeds in pits, $D$) in lexicographic order, and a move ends after finitely many laps.
+
+Suppose a position recurred. Since the number of seeds in pits never rises, no turn in between banks a seed. A seed reaches B's side only by passing $S$, where a seed is banked, so a turn that banks nothing is a single move (an extra turn needs a seed in $S$) whose laps all stay on the mover's side and stop short of the mover's store. Such a turn leaves the opponent's pits unchanged and, by the argument above, lowers the sum of the distances of the mover's seeds to the mover's store. Every turn between the two occurrences therefore lowers the sum of this quantity over both players, which is impossible. As the number of positions is finite, every game ends. \qed
+\end{proof}
+
+So Avalanche needs no rule about repetition, every position has a value by backward induction~\cite{Zermelo1913}, and the endgame tables of Sect.~\ref{sec:method} can be built by plain recursion. Irving et al.\ note the same property for Kalah, in contrast to Awari~\cite{Irving2000}.
+
+\begin{lemma}[The opponent's side survives a turn]\label{lem:survive}
+Let $m\ge2$. If B's side holds a seed when a move by A starts, it holds a seed at the end of every lap of that move.
+\end{lemma}
+
+\begin{proof}
+By induction on the laps. The first lap is lifted from A's side and only adds seeds. Take a later lap and assume B's side held a seed when the previous lap ended. A lap lifted from A's side only adds seeds. A lap lifted from $B_j$ with $j<m$ drops its first seed into $B_{j+1}$. A lap lifted from $B_m$ follows a lap that ended in $B_m$. That earlier lap had at least two seeds, since a relay lifts at least two and a lap lifted from A's side passes $S$ before it reaches B's side. Its last seed but one therefore fell into $B_{m-1}$, the position before $B_m$ on the cycle, and $B_{m-1}$ still holds that seed when $B_m$ is lifted. In every case B's side holds a seed at the end of the new lap. \qed
+\end{proof}
+
+The lemma fails for $m=1$: with one pit a side, holding two seeds against one, a player banks a seed, lands on the opponent's seed, relays both and leaves the opponent's side empty. Since a turn is a sequence of moves, Lemma~\ref{lem:survive} also holds for whole turns.
+
+\begin{corollary}[Equivalent end rules]\label{cor:endrules}
+For $m\ge2$, the turn-end rule and the immediate rule give the same value to every position in which both sides hold seeds, and the same moves are optimal under both.
+\end{corollary}
+
+\begin{proof}
+Take such a position, with A to move. By Lemma~\ref{lem:survive}, B's side holds seeds when A's move ends. If A's side does too, neither rule ends the game. If A's side is empty, the move ended either in $S$, leaving A due to move with an empty side, or in an empty pit on B's side, ending the turn with A's side empty. In both cases both rules end the game at that point, and under both each player banks their own side. The two rules thus give the same moves and the same final scores from every position in which both sides hold seeds, and since games are finite (Lemma~\ref{lem:acyclic}), the values agree by induction. \qed
+\end{proof}
+
+The mover rule is not equivalent: after a turn that ends with the mover's side empty it lets the opponent play on, and the opponent may sow seeds back. Section~\ref{sec:variants} shows that it still gives the standard game the same value.
+
+The next lemma is the Avalanche counterpart of a property that Donkers et al.\ prove for Dakon and use to bound the seeds an opening can take~\cite{Donkers2000}.
+
+\begin{lemma}[No neighboring empty pits]\label{lem:adjacent}
+If no two neighboring pits on B's side are empty when a move by A starts, the same holds at the end of every lap of that move.
+\end{lemma}
+
+\begin{proof}
+By induction on the laps. A lap empties only the pit it is lifted from and otherwise adds seeds, so a pair of neighboring empty pits can appear only when a lap is lifted from some $B_j$. If $j<m$, the first seed of that lap falls into $B_{j+1}$. If $j>1$, the previous lap ended in $B_j$ and, as in the proof of Lemma~\ref{lem:survive}, had at least two seeds, so its last seed but one fell into $B_{j-1}$, which still holds it. At the end of the lap both neighbors of $B_j$ therefore hold seeds. \qed
+\end{proof}
+
+\begin{corollary}[Opening ceiling]\label{cor:ceiling}
+In \av{m}{n}, the first player banks at most $2mn-\lfloor m/2\rfloor$ seeds in the opening turn.
+\end{corollary}
+
+\begin{proof}
+At the start no pit is empty. Applying Lemma~\ref{lem:adjacent} to each move of the opening turn, no two neighboring pits on the second player's side are empty when the turn ends, so at least $\lfloor m/2\rfloor$ of them hold a seed. The first player banks none of these during the turn. \qed
+\end{proof}
+
+\begin{corollary}[Opening wins]\label{cor:openingwin}
+If an opening turn of \av{m}{n} banks $b>mn$ seeds, whoever then holds the first player's seat is sure to win, by at least $2b-2mn$, whether or not the game has ended.
+\end{corollary}
+
+\begin{proof}
+The $b$ banked seeds stay in that seat's store, and the other seat can finish with at most the other $2mn-b$. \qed
+\end{proof}
+
+For the standard game the ceiling of Corollary~\ref{cor:ceiling} is 45 seeds. The largest bank an opening turn actually achieves is 43 (Sect.~\ref{sec:results}); on \av{5}{6} and \av{6}{6} the ceiling is attained.
+
+Lemma~\ref{lem:adjacent} bounds one turn. Applied to pairs of pits rather than all neighbors, its argument extends to a strategy that protects a player's seeds for the whole game.
+
+\begin{proposition}[Pair strategy]\label{prop:pairs}
+Pair the pits of a player's row from their store outwards: the two pits nearest the store form one pair, the next two another, and so on, with pit~1 left over when $m$ is odd. Call a pair \emph{covered} when at least one of its pits holds a seed. A player whose store holds $s$ seeds and whose row has $c$ covered pairs can secure a final score of at least $s+c$ by always moving from the occupied pit nearest their store.\footnote{Proposition~\ref{prop:pairs}, its proof and the certificates in Sect.~\ref{sec:results} were proposed in an AI assessment of an earlier draft, by GPT-6.3 Astra (OpenAI); see the statement on the use of AI tools.}
+\end{proposition}
+
+\begin{proof}
+Call the player X and follow $s+c$ through the game.
+
+During a move of X's opponent, X's row is the opposite side, crossed in the order of X's pit numbers, so each pair consists of two neighbors, the one farther from X's store first. Sowing only adds seeds, so a pair can lose its cover only when a lap is lifted from one of its pits while the other is empty. If the lifted pit is the farther one, the lap's first seed falls into its partner. If it is the nearer one, the lap that ended there had at least two seeds, as in the proof of Lemma~\ref{lem:survive}, so its last seed but one fell into the partner, which still holds it. So no pair loses its cover, and $c$ cannot fall.
+
+During a move of X, let $p$ be the pit X lifts; every pit between $p$ and X's store is empty. If the seeds stop short of the store, they all fall into those empty pits and the last of them ends the move. The first lands in $p$'s partner or in a pair nearer the store that had no cover, so $c$ does not fall. Otherwise the first lap banks at least one seed and can uncover only $p$'s pair, so $s+c$ does not fall. Each later lap lifted from X's row is a relay after a lap of at least two seeds: a relay, or a first lap that went past X's store and round the opponent's row. By the argument above, read along X's own cycle, it uncovers no pair. Laps lifted from the opponent's row only add seeds to X's row.
+
+So $s+c$ never falls while X follows the strategy. When the game ends each player banks their own side, and each covered pair holds at least one seed for X. By Lemma~\ref{lem:acyclic} the game ends. \qed
+\end{proof}
+
+\begin{corollary}[Score bounds]\label{cor:bounds}
+In \av{m}{n} either player can secure at least $\lfloor m/2\rfloor$ seeds, so the first player cannot force a margin above $2mn-2\lfloor m/2\rfloor$. An opening turn that banks $b$ seeds and leaves $c$ of the first player's pairs covered secures the first player $b+c$; if $b+c=2mn-\lfloor m/2\rfloor$, the first player's margin with perfect play is exactly $2mn-2\lfloor m/2\rfloor$.
+\end{corollary}
+
+\begin{proof}
+At the start every pit holds a seed, so each player's $\lfloor m/2\rfloor$ pairs are covered and their store is empty: apply Proposition~\ref{prop:pairs} to each player. Applied after the opening turn, it gives the first player $b+c$. If that equals $2mn-\lfloor m/2\rfloor$, the second player ends with exactly $\lfloor m/2\rfloor$. \qed
+\end{proof}
+
+Corollary~\ref{cor:ceiling} limits the seeds that the opening turn can bank. Corollary~\ref{cor:bounds} limits the final score that the first player can force, which a weaker defense can let them exceed. In the standard game the second player can secure 3 seeds, so the first player can force at most 45, a margin of 42.
+
+\section{Method}\label{sec:method}
+
+We follow the approach Irving et al.\ used for Kalah~\cite{Irving2000}: endgame tables for boards with few seeds in play, and an MTD(f) search above them.
+
+\paragraph{Recurrence.} If the side of the player to move is empty, the game is over and $V(b)$ is minus the number of seeds on the opponent's side. Otherwise $V(b)$ is the largest value of the player's moves. A move that banks $g$ seeds and ends in the player's store, leaving board $b'$, is worth $g+V(b')$. A move that banks $g$ seeds and ends the turn is worth $g-V(b')$, with $b'$ now seen from the opponent, unless it leaves the player's side empty, in which case the game is over and the move is worth $g$ minus the seeds on the opponent's side. The first player's margin is the value of the starting board. By Lemma~\ref{lem:acyclic} the recursion terminates.
+
+\paragraph{Endgame tables.} We store $V$ for every board with at most $T$ seeds in its pits, one signed byte per board, indexed by the board's rank in the combinatorial number system, with boards holding fewer seeds placed first. Entries are filled by depth-first recursion with memoization. A marker for entries in progress would reveal a repeated position; none occurs, as Lemma~\ref{lem:acyclic} requires. For $m=6$ and $T=20$ the table has $\binom{32}{12}=225{,}792{,}840$ entries. Leaving out the $2\binom{26}{6}-1=460{,}459$ boards with an empty side gives $225{,}332{,}381$, the count Irving et al.\ report for their Kalah database of the same size~\cite{Irving2000}.
+
+\paragraph{Search.} Above the tables we run MTD(f)~\cite{Plaat1996}, a sequence of zero-window alpha-beta searches, with a transposition table that stores lower and upper bounds under full keys, so that collisions cannot cause errors. Before a node writes its bounds, it looks its key up again, since the search below it may have reused the slot. Moves that end in the mover's store are searched first, then moves that bank more seeds.
+
+\paragraph{Opening turn.} To study the opening, we enumerate depth first every position at which the first player chooses a move during the opening turn, merging transpositions with a hash set, and record every distinct board on which the turn can end. An ending at which the first player has banked $g$ seeds and the second player faces board $b'$ has margin $g-V(b')$, computed with the tables and search; an ending that finishes the game has the final difference of the stores as its margin. A pass and a store landing that empties the mover's side can leave the same board, which then counts once. The game's value is the largest of these margins. Under the pie rule the second player takes whichever seat is better, so the first player's value is minus the smallest absolute margin.
+
+\paragraph{Implementation.} The solver is a single-threaded C program of about 620 lines. All runs used one core of a 2.1~GHz Intel Xeon server with 8~GB of memory. For $m=6$ and $T=20$ the tables take 145~s to build, and the search above them then solves \av{6}{4} in 2.5~s and 2.2 million nodes. For \av{6}{5} we used $T=24$: the tables, with 1.25 billion entries, take 16 minutes, and the search 9.5~s and 6.5 million nodes.
+
+\section{Results}\label{sec:results}
+
+\subsection{The Standard Game}
+
+With perfect play the first player wins \av{6}{4} by 45 seeds to 3, a margin of $+42$, and a replay proves it. By Corollary~\ref{cor:bounds} the second player can secure 3 seeds, so the first player cannot force more than 45. The 25-move opening 6, 3, 2, 5, 3, 6, 6, 2, 1, 2, 1, 2, 5, 4, 6, 6, 6, 4, 1, 3, 1, 6, 5, 6, 1 banks 42 seeds and leaves the first player's pits holding 0, 1, 0, 1, 1 and 0. All three of the first player's pairs are covered, so they can secure $42+3=45$. 
+
+The search adds the rest of this section. The first moves from pits 1 to 6 are worth $+22$, $+38$, $+28$, $-26$, $+22$ and $+42$: five of the six win, only pit~4 loses, and only pit~6 achieves the full margin. The game is decided in the opening turn. In the principal variation found by the solver, the first 22 moves of the opening end in the store and the 23rd ends the turn with 39 seeds banked, leaving the second player one seed in each of pits 2, 4 and 6, the fewest Lemma~\ref{lem:adjacent} allows; with best play the nine seeds left then go six to the first player and three to the second. This line is one of many: 172 of the distinct opening endings reach the full margin.
+
+The opening turn has 9,583 positions at which the first player chooses a move, and it can end in 24,347 distinct ways. The largest bank is 43 seeds, as the Mancala Board Game website reports~\cite{MancalaBoardGame2026}: two fewer than the ceiling of Corollary~\ref{cor:ceiling} and one more than Najarian found~\cite{Najarian2017}. Banking the most is also optimal here, though not on every board (Sect.~\ref{sec:sizes}): of the two endings that bank 43 seeds, one leads to the full margin of $+42$ and the other to $+40$. These 24,347 endings are distinct boards, reached by the 26,286 complete move sequences that the same website counts. Figure~\ref{fig:distribution} shows the margins of all 24,347 boards. The first player wins after 23,832 of them (97.9\%) and loses after 409, and the median margin is $+26$. These shares count each board once, so they are not the chances of winning with an opening chosen at random.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figure2.pdf}
+\caption{The first player's final margin, with perfect play from then on, after each of the 24,347 distinct ways the opening turn of \av{6}{4} can end. Labels give the counts of endings at margin 0 (the pie rule's draws) and at the optimum, $+42$.}\label{fig:distribution}
+\end{figure}
+
+\subsection{The Pie Rule}\label{sec:pie}
+
+Under the pie rule the second player takes whichever seat is better after the opening turn, so the first player wants an opening that leaves the game balanced. Of the 24,347 opening endings, 106 have margin exactly 0, so the standard game with the pie rule is a draw, the best value the pie rule allows the first player. For example, the opening 2, 1, 1, 1, 2, 4, 6, 2 banks 17 seeds and leaves the second player 1, 8, 4, 1, 5 and 2 seeds in pits 1 to 6 and the first player 0, 0, 6, 2, 1 and 1. If the second player keeps their seat, their first moves from pits 1 to 6 lead to final margins, for them, of $-30$, $-20$, $-18$, $0$, $-28$ and $-20$: only pit~4 holds the draw. If they swap, the first player, now on the second player's side, holds the draw in the same way.
+
+That the swap is offered even after an opening turn that ends the game (Sect.~\ref{sec:rules}) matters.\footnote{This comparison was proposed in a second AI assessment, by GPT-6.3 Astra (OpenAI); see the statement on the use of AI tools.} If a finished game stood, the first player would choose to end the standard game in the opening turn. Of its 24,347 endings, 41 finish the game, the best of them 41--7, for example after 6, 3, 2, 5, 1, 6, 1, 6, 5, 6, 5, 2, 5, 1, 3, 4, 5, 4, 6, 6, 5, 6, 1, 6, 3, 6, 5, 6, while every other ending, which the second player may still swap, is worth at most a draw to the first player. The \emph{Live swap} column of Table~\ref{tab:grid} gives each board's value under that convention: eight become first-player wins, and the other ten, which have no opening that ends the game, stay draws.
+
+\subsection{Other Board Sizes}\label{sec:sizes}
+
+\begin{table}[t]
+\caption{All boards \av{m}{n} with 4 to 6 pits a side and 1 to 6 seeds a pit. \emph{Margin} and \emph{score}: the first player's margin and the final stores with perfect play. \emph{Best first}: the first moves (pits) that achieve the margin. \emph{Endings}: distinct boards on which the opening turn can end. \emph{Largest bank}: the most seeds an opening turn can bank, against the ceiling $2mn-\lfloor m/2\rfloor$ of Corollary~\ref{cor:ceiling}. \emph{Margin after}: the best final margin among the openings that bank the most. \emph{Live swap}: the first player's margin under the pie rule if the swap is offered only when the opening turn has not ended the game (Sect.~\ref{sec:pie}). Under the pie rule as defined in Sect.~\ref{sec:rules}, every board is a draw, \av{6}{6} by the certificate of Sect.~\ref{sec:sizes}.}\label{tab:grid}
+\centering
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{lrrlrrrr}
+\toprule
+$(m,n)$ & Margin & Score & Best first & Endings & Largest bank & Margin after & Live swap\\
+\midrule
+\csname @@input\endcsname tab_grid 
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:grid} extends the analysis to every board with 4 to 6 pits a side and 1 to 6 seeds a pit. The first player wins all of them. The boards fall into two groups. On those with few seeds a pit, \av{4}{1}, \av{4}{2}, \av{5}{1} to \av{5}{3} and \av{6}{1} to \av{6}{3}, no opening turn banks more than half the seeds, and the margins are small, from $+2$ to $+14$. On every other board some opening banks more than half the seeds, which makes the win certain by Corollary~\ref{cor:openingwin}, and the margins are large: $+20$ or more. Smaller boards need not favor the first player: in the runs of Sect.~\ref{sec:verification}, \av{2}{4} is a second-player win by 4.
+
+The ceiling of Corollary~\ref{cor:ceiling} is attained on \av{5}{6} and \av{6}{6}, so it cannot be improved in general. Taking the largest bank is optimal on some boards, such as \av{5}{6}, \av{6}{6} and the standard game, and costs the first player 2 to 4 seeds of margin on others. On 8 of the 18 boards only one first move wins. On \av{6}{5}, for example, pit~3 wins by 54 and the other five first moves lose, four of them by 50.
+
+Corollary~\ref{cor:bounds} caps the margin that the first player can force at $2mn-2\lfloor m/2\rfloor$. On 7 of the 18 boards, $(4,3)$, $(4,5)$, $(4,6)$, $(5,6)$, $(6,4)$, $(6,5)$ and $(6,6)$ in Table~\ref{tab:grid}, the margin meets that cap: with perfect play the second player ends with exactly the $\lfloor m/2\rfloor$ seeds that the pair strategy guarantees. On \av{5}{6} and \av{6}{6} the largest-bank openings end the game 58--2 and 69--3, so the cap proves those values without search.
+
+Under the pie rule every board in Table~\ref{tab:grid} is a draw: as in the standard game, some opening turn leaves the two players exactly level. For 17 boards we solved every distinct way the opening turn can end. For \av{6}{6}, whose opening turn can end in over 5 million ways, a certificate settles it. The opening 1, 5, 1, 3, 2, 3, 5, 2, 3, 1, 6, 1, 3, 5, 2 banks 33 seeds and leaves the first player's pits holding 4, 0, 4, 1, 1 and 2, all three pairs covered, so whoever then holds that seat can secure 36. From the other seat, the turn 4, 5, 1, 5, 6, 2, 2, 6, 1, 6, 4, 6, 5, 1, 6, 5, 6, 4, 6, 2 also banks 33 and leaves its pits holding 1, 0, 1, 0, 1 and 0, so that seat can secure 36 as well. With 72 seeds in all, each seat is worth exactly 36, whether or not the second player swaps.
+
+Without the pie rule, \av{6}{6} is a 69--3 win for the first player. Its 35-move opening 1, 5, 2, 5, 1, 5, 6, 4, 4, 3, 4, 2, 5, 3, 3, 2, 1, 5, 6, 1, 3, 4, 5, 1, 5, 4, 2, 6, 6, 2, 6, 3, 6, 5, 6 banks 69 of the 72 seeds and empties the first player's side, which ends the game; anyone can check this by replaying the moves. The search adds that only one first move wins, pit~1, and that the other five lose by 54 to 64; with $T=24$ it established the value in 9 minutes and 561 million nodes.
+
+\subsection{Rule Variants}\label{sec:variants}
+
+\begin{table}[t]
+\caption{The standard game, \av{6}{4}, under each alternative rule: the first player's margin, the final score, and the margin after each first move from pits 1 to 6. \emph{Skip the starting pit}: a sowing of 13 or more seeds skips the pit it started from. \emph{Relay on own side only}: a lap that ends in an occupied pit on the opponent's side ends the turn.}\label{tab:variants}
+\centering
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{lrrl}
+\toprule
+Rules & Margin & Score & First moves 1--6\\
+\midrule
+\csname @@input\endcsname tab_variants 
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:variants} shows how much the standard game depends on our rule choices. The mover rule and the immediate rule give exactly the values of the turn-end rule; for the immediate rule, Corollary~\ref{cor:endrules} requires this. Letting long sowings skip their starting pit changes four of the six first-move values but not the game's value. The relay rule matters most. With relays only on the mover's own side, the opening turn banks at most 2 seeds, and the first player's margin falls from $+42$ to $+6$, a 27--21 win.
+
+\section{Verification}\label{sec:verification}
+
+A bug in a solver can yield values that look plausible. We checked the results in five ways, after correcting two defects that AI assessments of earlier drafts found.
+
+\paragraph{Reference implementation.} A separate Python program implements the rules and a memoized solver from scratch. We compared it with the C solver on 16 small boards, from \av{1}{1} to \av{6}{1}, under all 12 combinations of the relay, end and starting-pit rules. The C solver ran three ways: with tables covering the whole game; with tables of at most three seeds, so that the search does the work; and in a stress test with tables of at most two seeds and a transposition table of 16 entries, so that entries are evicted all the time. In all 576 comparisons the two programs agree on the game value, every first-move value and the value under the pie rule. The Python program also replays every opening quoted in this paper, the certificates included, and confirms its bank, its covered pairs and, whenever at most 14 seeds are left, its final margin; the exception is the pie-rule example of Sect.~\ref{sec:pie}, whose value CMancala and the second verifier below confirm.
+
+\paragraph{Opening turn.} A further Python program walks the opening turn of all 18 boards over physical boards, independently of the solver, and agrees with it on every count: decision points, distinct endings, the largest bank, and the openings that end the game with the best of their scores. A program written for the second assessment makes the same counts.
+
+\paragraph{Corrected defects.} In an earlier version of our solver, a node could file its bounds under another position's key when the search below it had reused its transposition-table slot; the corrected solver looks the key up again before it writes (Sect.~\ref{sec:method}) and checks its own results, and in the stress test above the earlier version fails 15 of the 576 comparisons. Our count of opening endings also counted 154 boards twice, once for each way the turn can end on them. All results in this paper come from the corrected solver, run anew; neither correction changed a value in any output or the node count of any search, and of the numbers reported here only the counts of \av{5}{6} and \av{6}{6} in Table~\ref{tab:grid} changed.
+
+\paragraph{Separate verifiers.} Two threshold verifiers in C++, written for the first and third assessments, share no code with ours and use no endgame tables: each asks whether a player can force a given score against every reply, ending the game as soon as a side is empty, which gives our values by Corollary~\ref{cor:endrules}. The first, which stores nothing between positions, confirms the 45--3 result, the pie-rule draws of \av{6}{4} and \av{6}{6}, and the 69--3 opening of \av{6}{6}. The second stores bounds on the seeds still to be won, under full keys. It confirms the values of \av{6}{5} and \av{6}{6} from openings that secure 57 and 69 seeds, with Corollary~\ref{cor:bounds}; every first-move value of the other 16 boards; and every pie-rule draw, from one balancing opening per board, which suffices because the second player may take either seat. It also sorts the 24,347 endings of the standard game's opening turn, reached by 26,286 move sequences, into 23,832 wins, 106 draws and 409 losses for the first player, 172 of them at the full margin. Both verifiers are in our package.
+
+\paragraph{Third-party solver.} CMancala~\cite{CMancala} is an exact mancala solver written independently of ours. Its Avalanche mode follows our rules with the immediate end rule, so by Corollary~\ref{cor:endrules} it must give our values, and on the six-pit boards with 1 to 5 seeds a pit it gives every first move the same value as our solver. A 21-line patch, in our package, gives it our turn-end rule, and the patched program agrees on the same five boards. On two hand-built positions that separate the end rules, with one side already empty so that they cannot arise in play, the original and patched programs follow the immediate and turn-end rules as our solver does, which confirms that the patch takes effect. Both programs also give exactly the values reported above for the second player's moves after the pie rule's balancing opening.
+
+\paragraph{Exhaustive checks of the proofs.} Another program plays every legal move, one lap at a time, from every position with up to 30, 22, 16, 13 and 12 seeds on boards of 2 to 6 pits a side, reachable or not, 14.3 million moves in all, and checks each claim in the proofs of Lemmas~\ref{lem:acyclic}--\ref{lem:adjacent} at the end of every lap: it finds no exception but the counterexample to Lemma~\ref{lem:survive} on boards of one pit a side. A further program checks Proposition~\ref{prop:pairs} the same way on 1.7 million moves of boards with 1 to 6 pits a side: no pair of the opponent's loses its cover, and $s+c$ never falls under the strategy. It also checks that no solved value on boards of 2 to 4 pits contradicts the guarantee.
+
+Some results rest on our solver alone: the values of the five losing first moves of \av{6}{6}; the margins of individual opening-turn endings, behind most of the \emph{Margin after} column of Table~\ref{tab:grid} and, beyond the second verifier's counts, Fig.~\ref{fig:distribution}; and the standard game's values under the mover rule, with the starting pit skipped and with relays on the mover's own side only (Table~\ref{tab:variants}).
+
+\section{Related Work}
+
+\paragraph{Solved mancala games.} Irving et al.'s solutions of Kalah are weak for the larger boards and strong, with full databases, for the smallest~\cite{Irving2000}; Carstensen's for six pits and six seeds is a first-player win under the standard rules and three variants~\cite{Carstensen2011}. Awari, whose positions can repeat, was solved by retrograde analysis~\cite{Romein2002}. Van den Herik, Uiterwijk and van Rijswijck survey solved games in general~\cite{vandenHerik2002}.
+
+\paragraph{Relay sowing.} Donkers, de Voogt and Uiterwijk studied winning openings in Dakon, which relays on both sides like Avalanche, gives an extra turn for ending in the store and also captures~\cite{Donkers2000}. Openings that win before the opponent moves exist on boards of 4 to 18 pits a side but not 3, and Maldivian players found one for 8 pits by hand. Ohvalhugondi, a Maldivian relay game with captures on a board of seven pits a side, is reported solved as a first-player win by a hobby program~\cite{SevenLeven2026}.
+
+\paragraph{Avalanche.} Najarian searched the opening turn of Avalanche and found a bank of 42 seeds when the player moves only from their own side, and of all 48 when they may move from either side~\cite{Najarian2017}. A website for the game gives the first-turn counts quoted in Sect.~1 and found no published solution~\cite{MancalaBoardGame2026}. Hobby programs play the game with depth-limited search~\cite{Chevali2020,Gerner2024}. CMancala has an exact Avalanche mode but publishes results only for Kalah~\cite{CMancala}. We found no published value of the game with perfect play.
+
+\paragraph{Complexity and fairness.} Dickey and Mader prove that generalized Kalah is PSPACE-complete and leave the complexity of Kalah without captures open~\cite{DickeyMader2026}; relay sowing is not treated. Neller and Neller make Kalah fair by choosing starting positions in which perfect play draws~\cite{Neller2023}. The pie rule is an alternative that keeps the usual starting position, and for Avalanche it achieves the same end.
+
+\section{Conclusion}
+
+Avalanche, Kalah with relay sowing and without captures, is a win for the first player by 45 seeds to 3 on the standard board, decided within the opening turn, and a draw under the pie rule. A simple strategy shows that 45--3 is the most the first player can force, and a replayable opening shows that they can force it. The first player also wins every other board with 4 to 6 pits a side and 1 to 6 seeds a pit; all 18 are draws under the pie rule if the swap is offered even after an opening turn that ends the game. Open questions include a strong solution of the standard game, which would need values for up to $\binom{60}{12}\approx1.4\times10^{12}$ pit contents, an upper bound on the reachable ones; the computational complexity of generalized Avalanche; whether, for each number of pits from 4 on, the opening turn decides every board with enough seeds, as it does here from 3 seeds a pit on four-pit boards and from 4 on five- and six-pit boards; and on which larger boards the first player's margin meets the bound of Corollary~\ref{cor:bounds}.
+
+\paragraph{Use of AI tools.} This paper and its programs were written by Claude Opus 5.5 (Anthropic), an AI system, as prompted by Max Bentovim, who posed the question, settled the points of the rules that the apps leave open, obtained the assessments described below and approved each revision. Claude Opus 5.5 wrote the solver, the reference implementation and the checks, every proof except that of Proposition~\ref{prop:pairs}, and the text. Three assessments of earlier drafts came from GPT-6.3 Astra (OpenAI), another AI system; they are not peer review. The first proposed Proposition~\ref{prop:pairs}, its proof and the certificates in Sect.~\ref{sec:results}, supplied the first threshold verifier of Sect.~\ref{sec:verification} and found the first defect described there. The second found the second defect and an overstatement of what Corollary~\ref{cor:bounds} bounds, and proposed the comparison of pie-rule conventions in Sect.~\ref{sec:pie}. The third supplied the second threshold verifier and proposed narrowing several claims. CMancala, written by others, and the two verifiers are separate implementations of the rules; they provide the checks of the main values that are independent of our solver. Max Bentovim is responsible for publishing this work.
+
+\paragraph{Data availability.} The solver, the reference implementation, the lemma checks, the two verifiers, the CMancala patch, scripts that reproduce our game values, opening statistics, tables and figure, the raw outputs and the source of this paper are at \url{https://github.com/MaxBentovim/AvalancheMancalaSolve}.
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}
