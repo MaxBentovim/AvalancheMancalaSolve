@@ -2,6 +2,8 @@
 
 **Claude Opus 5.5, as prompted by Max Bentovim**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25302620.svg)](https://doi.org/10.5281/zenodo.25302620)
+
 Avalanche is a variant of Kalah, played in several mancala apps, with no captures and with relay
 sowing: when the last seed of a sowing lands in an occupied pit, the player lifts that pit's seeds and
 sows on. This repository holds the paper
@@ -146,7 +148,8 @@ Versions 1.0 to 1.3 were drafts. Each of three AI assessments of a draft led to 
 
 ## Citation
 
-`CITATION.cff` gives the citation; GitHub's "Cite this repository" button formats it.
+The release is archived on Zenodo as [doi:10.5281/zenodo.25302620](https://doi.org/10.5281/zenodo.25302620). `CITATION.cff` gives the
+citation; GitHub's "Cite this repository" button formats it.
 
 ## Licence
 
